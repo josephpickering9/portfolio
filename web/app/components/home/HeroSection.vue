@@ -15,7 +15,9 @@
           loading="eager"
           class="size-13 rounded-full border border-line object-cover"
         />
-        <span class="font-mono text-[13px] tracking-[0.06em] text-muted uppercase">Senior Full-Stack Engineer</span>
+        <span class="font-mono text-[13px] tracking-[0.06em] text-muted uppercase" data-testid="hero-role">
+          Senior Full-Stack Engineer · London · Open to work
+        </span>
       </div>
 
       <h1 class="m-0 font-display text-[clamp(56px,10vw,136px)] leading-[0.9] font-normal tracking-tight">
@@ -26,8 +28,6 @@
         {{ yearsExperience }} years working across the stack, from
         <span class="text-text">Vue, React &amp; TypeScript</span> to <span class="text-text">.NET, C# &amp; Kotlin</span>.
       </p>
-
-      <p class="m-0 max-w-155 text-[17px] leading-[1.6] text-text" data-testid="hero-availability">{{ AVAILABILITY_LINE }}</p>
 
       <HeroAiPrompt />
 
@@ -51,7 +51,6 @@
 <script setup lang="ts">
 import { useContactLinks } from '~/composables/useContactLinks'
 import { CAREER_START } from '~/data/NavItems'
-import { AVAILABILITY_LINE } from '~/data/Site'
 import { wholeYearsSince } from '~/utils/date-helper'
 import { SITE_NAME } from '~/utils/meta-helper'
 import HeroAiPrompt from '~/components/home/HeroAiPrompt.vue'

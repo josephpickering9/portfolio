@@ -2,7 +2,6 @@ import { watch, type Ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { isEmpty } from 'lodash-es'
 
-// Updates are chained so that several keys changing in one tick each build on the URL the previous update produced.
 let pendingUpdate: Promise<void> = Promise.resolve()
 
 interface QueryOptions<T> {

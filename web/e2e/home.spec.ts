@@ -12,11 +12,10 @@ test.describe('Home page', () => {
     await expect(page).toHaveURL(/\/projects\/[^/]+$/)
   })
 
-  test('states the role being sought and the availability', async ({ page }) => {
+  test('states the role and availability', async ({ page }) => {
     await gotoHydrated(page, '/')
 
-    await expect(page.getByText('Senior Full-Stack Engineer')).toBeVisible()
-    await expect(page.getByTestId('hero-availability')).toContainText('Open to senior product and full-stack roles')
+    await expect(page.getByTestId('hero-role')).toContainText('Senior Full-Stack Engineer · London · Open to work')
     await expect(page.getByText('Ask AI about my work').first()).toBeVisible()
   })
 
