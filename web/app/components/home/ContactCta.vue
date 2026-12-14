@@ -2,7 +2,7 @@
   <section class="mx-auto w-full max-w-300 px-7 pt-20 pb-24">
     <div class="flex flex-col items-start gap-5.5 border-t border-line pt-14">
       <h2 class="m-0 max-w-200 font-display text-[clamp(40px,6vw,72px)] leading-none font-normal tracking-[-0.02em]">
-        Got a project in mind? <em class="text-accent">Let's talk.</em>
+        Hiring a senior product engineer? <em class="text-accent">Let's talk.</em>
       </h2>
       <div class="flex flex-wrap gap-3">
         <a

@@ -12,6 +12,14 @@ test.describe('Home page', () => {
     await expect(page).toHaveURL(/\/projects\/[^/]+$/)
   })
 
+  test('states the role being sought and the availability', async ({ page }) => {
+    await gotoHydrated(page, '/')
+
+    await expect(page.getByText('Senior Full-Stack Engineer')).toBeVisible()
+    await expect(page.getByTestId('hero-availability')).toContainText('Open to senior product and full-stack roles')
+    await expect(page.getByText('Ask AI about my work').first()).toBeVisible()
+  })
+
   test('sends a typed question to AI search', async ({ page }) => {
     await page.route('**/vertex/query', (route) => route.fulfill({ json: { answer: 'Mocked answer', citations: [] } }))
     await gotoHydrated(page, '/')
@@ -36,7 +44,7 @@ test.describe('Home page', () => {
     await expect(page.getByTestId('ai-search-question')).toHaveText(text)
   })
 
-  test('links the "You\'re looking at it" card to the case study and the source', async ({ page }) => {
+  test('links the "This site" card to the case study and the source', async ({ page }) => {
     await gotoHydrated(page, '/')
 
     await expect(page.getByTestId('this-site-case-study-link')).toHaveAttribute('href', '/projects/portfolio')
