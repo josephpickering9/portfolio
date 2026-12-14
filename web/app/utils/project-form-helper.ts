@@ -26,7 +26,8 @@ export function projectToForm(project: Project): CreateProject {
 
 export function projectToImageSlots(project: Project, toUrl: (image: string) => string): ProjectImageSlots {
   const single = (image?: ProjectImage) => (image ? fromExistingImage(image, toUrl(image.image)) : null)
-  const gallery = (type: ImageType) => getImagesByType(project, type).map((image) => fromExistingImage(image, toUrl(image.image)))
+  const gallery = (type: ImageType) =>
+    getImagesByType(project, type).map((image) => fromExistingImage(image, toUrl(image.image)))
 
   return {
     banner: single(project.banner),

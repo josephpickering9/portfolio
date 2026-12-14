@@ -1,8 +1,8 @@
-using System.Net;
+﻿using System.Net;
 using Portfolio.Api.Models;
 using Portfolio.Api.Requests;
-using Portfolio.Api.Types;
 using Portfolio.Api.Tests.Fixtures;
+using Portfolio.Api.Types;
 using Xunit;
 
 namespace Portfolio.Api.Tests.Integration;

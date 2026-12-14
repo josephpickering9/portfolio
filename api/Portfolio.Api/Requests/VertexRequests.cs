@@ -1,4 +1,4 @@
-namespace Portfolio.Api.Requests;
+﻿namespace Portfolio.Api.Requests;
 
 public sealed record VertexQueryRequest(string Query);
 

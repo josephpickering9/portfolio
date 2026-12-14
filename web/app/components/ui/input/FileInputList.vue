@@ -13,11 +13,13 @@
       >
         <template #item="{ element, index }: { element: UploadItem; index: number }">
           <div
-            class="relative aspect-(--aspect) w-(--thumb-width) shrink-0 cursor-grab rounded-[10px] border bg-bg bg-(image:--preview) bg-cover bg-top"
+            class="bg-bg relative aspect-(--aspect) w-(--thumb-width) shrink-0 cursor-grab rounded-[10px] border bg-(image:--preview) bg-cover bg-top"
             :class="dragging === index ? 'border-accent' : 'border-line'"
             :style="{ '--preview': `url('${element.previewUrl}')` }"
           >
-            <span class="absolute top-1.5 left-1.5 rounded-md bg-[oklch(0_0_0/0.6)] px-1.5 py-0.5 font-mono text-[11px] text-white">
+            <span
+              class="absolute top-1.5 left-1.5 rounded-md bg-[oklch(0_0_0/0.6)] px-1.5 py-0.5 font-mono text-[11px] text-white"
+            >
               {{ index + 1 }}
             </span>
             <button
@@ -32,14 +34,18 @@
         </template>
       </Draggable>
       <label
-        class="relative flex aspect-(--aspect) w-(--thumb-width) shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[10px] border border-dashed border-line text-muted hover:text-text"
+        class="border-line text-muted hover:text-text relative flex aspect-(--aspect) w-(--thumb-width) shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[10px] border border-dashed"
       >
-        <input type="file" accept="image/*" multiple class="sr-only" :disabled="disabled" @change="add">
+        <input type="file" accept="image/*" multiple class="sr-only" :disabled="disabled" @change="add" />
         <Icon name="mdi:plus" size="24" />
         <span class="text-xs">Add</span>
       </label>
     </div>
-    <ul v-if="fitWarnings.length" class="m-0 flex list-none flex-col gap-1 p-0 text-[13px] leading-normal text-muted" role="status">
+    <ul
+      v-if="fitWarnings.length"
+      class="text-muted m-0 flex list-none flex-col gap-1 p-0 text-[13px] leading-normal"
+      role="status"
+    >
       <li v-for="warning in fitWarnings" :key="warning.key" class="flex gap-1.5">
         <Icon name="heroicons:exclamation-triangle" class="mt-0.5 shrink-0" />
         <span>Image {{ warning.position }}: {{ warning.message }}</span>

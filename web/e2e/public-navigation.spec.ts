@@ -32,7 +32,9 @@ test.describe('Public navigation', () => {
   })
 
   test('sends an unauthenticated visitor to the Auth0 login from a protected route', async ({ page, baseURL }) => {
-    await page.route('**/authorize?**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>Auth0 login</title>' }))
+    await page.route('**/authorize?**', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<title>Auth0 login</title>' }),
+    )
 
     await page.goto('/projects/new')
 

@@ -1,4 +1,4 @@
-using Microsoft.OpenApi;
+﻿using Microsoft.OpenApi;
 using Portfolio.Api.Filters;
 using Portfolio.Api.Types;
 

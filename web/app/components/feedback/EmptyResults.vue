@@ -3,7 +3,7 @@
     <span class="font-display text-[32px]">{{ message }}</span>
     <button
       type="button"
-      class="rounded-full border border-line px-4 py-2.25 text-sm text-text"
+      class="border-line text-text rounded-full border px-4 py-2.25 text-sm"
       data-testid="clear-filters"
       @click="emit('clear')"
     >

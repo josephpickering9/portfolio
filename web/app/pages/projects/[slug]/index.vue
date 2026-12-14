@@ -2,11 +2,11 @@
   <div class="mx-auto flex w-full max-w-300 flex-col gap-16 px-7 pt-16 pb-24">
     <template v-if="loading">
       <div class="flex flex-col gap-5.5" aria-hidden="true" data-testid="skeleton">
-        <div class="skeleton-pulse h-3.5 w-28 rounded-md bg-surface2" />
-        <div class="skeleton-pulse h-20 w-3/4 rounded-md bg-surface2" />
-        <div class="skeleton-pulse h-5 w-1/2 rounded-md bg-surface2" />
+        <div class="skeleton-pulse bg-surface2 h-3.5 w-28 rounded-md" />
+        <div class="skeleton-pulse bg-surface2 h-20 w-3/4 rounded-md" />
+        <div class="skeleton-pulse bg-surface2 h-5 w-1/2 rounded-md" />
       </div>
-      <div class="skeleton-pulse aspect-video rounded-2xl border border-line bg-surface" />
+      <div class="skeleton-pulse border-line bg-surface aspect-video rounded-2xl border" />
     </template>
 
     <LoadError
@@ -27,7 +27,7 @@
       <ThisSiteCaseStudy v-if="isThisSite" />
       <ProjectCaseStudy v-else :project="project" />
 
-      <NuxtLink v-if="isThisSite" to="/" class="self-start text-[15px] text-accent" data-testid="back-to-selected-work">
+      <NuxtLink v-if="isThisSite" to="/" class="text-accent self-start text-[15px]" data-testid="back-to-selected-work">
         ← Back to selected work
       </NuxtLink>
       <NextProject v-else-if="nextProject" :project="nextProject" />
@@ -85,7 +85,8 @@ const eyebrow = computed(() =>
 
 async function loadProject(): Promise<Project | null> {
   const loaded = await projectStore.getProjectBySlug(slug.value)
-  if (projectStore.projectNotFound) throw createError({ statusCode: HTTP_NOT_FOUND, statusMessage: 'Project not found' })
+  if (projectStore.projectNotFound)
+    throw createError({ statusCode: HTTP_NOT_FOUND, statusMessage: 'Project not found' })
   return loaded ?? null
 }
 
@@ -99,7 +100,11 @@ updateMeta(() => ({
 
 useStructuredData(() =>
   project.value
-    ? buildProjectJsonLd(project.value, { url: `${SITE_URL}/projects/${project.value.slug}`, image: cardImage.value, author: person.value })
+    ? buildProjectJsonLd(project.value, {
+        url: `${SITE_URL}/projects/${project.value.slug}`,
+        image: cardImage.value,
+        author: person.value,
+      })
     : undefined,
 )
 

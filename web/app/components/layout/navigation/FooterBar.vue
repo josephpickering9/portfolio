@@ -1,6 +1,8 @@
 <template>
-  <footer class="border-t border-line">
-    <div class="mx-auto flex max-w-300 flex-wrap items-center justify-between gap-4 px-7 py-6 font-mono text-xs text-muted">
+  <footer class="border-line border-t">
+    <div
+      class="text-muted mx-auto flex max-w-300 flex-wrap items-center justify-between gap-4 px-7 py-6 font-mono text-xs"
+    >
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
         <span>© {{ year }} {{ SITE_NAME }}</span>
         <a :href="SOURCE_REPO_URL" target="_blank" rel="noopener noreferrer" data-testid="footer-source-link">Source</a>

@@ -10,7 +10,11 @@
       <DatePicker v-model="form.endDate" :disabled="disabled" />
     </FormGroup>
     <FormGroup label="Short description" required :errors="v$.form.shortDescription.$errors" class="col-span-full">
-      <TextInput v-model="form.shortDescription" placeholder="One line shown on cards and search results" :disabled="disabled" />
+      <TextInput
+        v-model="form.shortDescription"
+        placeholder="One line shown on cards and search results"
+        :disabled="disabled"
+      />
     </FormGroup>
     <FormGroup label="Company">
       <SelectList v-model="form.companyId" :options="companyOptions" placeholder="No company" :disabled="disabled" />
@@ -54,7 +58,9 @@ const RULES = {
     startDate: { required },
     shortDescription: { required },
     website: { url: helpers.withMessage(URL_MESSAGE, (value: string | null | undefined) => isHttpUrl(value)) },
-    tags: { required: helpers.withMessage('Add at least one technology', (value?: string[]) => Boolean(value?.length)) },
+    tags: {
+      required: helpers.withMessage('Add at least one technology', (value?: string[]) => Boolean(value?.length)),
+    },
   },
 }
 

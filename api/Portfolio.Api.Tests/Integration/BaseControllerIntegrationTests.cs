@@ -1,13 +1,13 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json;
+using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
 using Portfolio.Api.Services;
 using Portfolio.Api.Tests.Fixtures;
-using Portfolio.Api.Extensions;
 using Portfolio.Api.Types;
 using Xunit;
 

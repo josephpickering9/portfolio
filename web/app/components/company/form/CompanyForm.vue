@@ -8,10 +8,14 @@
     @save="save"
     @delete="remove"
   >
-    <div v-if="companyStore.companyLoading" class="skeleton-pulse h-120 rounded-panel border border-line bg-surface" aria-hidden="true" />
+    <div
+      v-if="companyStore.companyLoading"
+      class="skeleton-pulse rounded-panel border-line bg-surface h-120 border"
+      aria-hidden="true"
+    />
     <div v-else class="grid items-start gap-5 lg:grid-cols-3">
-      <section class="flex min-w-0 flex-col gap-5 rounded-panel border border-line bg-surface p-6.5 lg:col-span-2">
-        <h2 class="m-0 font-display text-[26px] font-normal">General</h2>
+      <section class="rounded-panel border-line bg-surface flex min-w-0 flex-col gap-5 border p-6.5 lg:col-span-2">
+        <h2 class="font-display m-0 text-[26px] font-normal">General</h2>
         <FormGroup label="Name" required :errors="v$.form.name.$errors">
           <TextInput v-model="form.name" placeholder="Company name" :disabled="loading" />
         </FormGroup>
@@ -19,18 +23,25 @@
           <TextInput v-model="form.website" placeholder="https://example.com" :disabled="loading" />
         </FormGroup>
         <FormGroup label="Description" label-tag="span">
-          <TextEditor v-model="form.description" placeholder="Brief description of the company…" :min-height="DESCRIPTION_MIN_HEIGHT" :disabled="loading" />
+          <TextEditor
+            v-model="form.description"
+            placeholder="Brief description of the company…"
+            :min-height="DESCRIPTION_MIN_HEIGHT"
+            :disabled="loading"
+          />
         </FormGroup>
       </section>
       <div class="flex min-w-0 flex-col gap-5">
-        <section class="flex flex-col gap-4 rounded-panel border border-line bg-surface p-6.5">
-          <h2 class="m-0 font-display text-[26px] font-normal">Branding</h2>
-          <FormGroup helper="Square image, shown filling a circle in the timeline. Use a transparent background so it sits on the theme colour.">
+        <section class="rounded-panel border-line bg-surface flex flex-col gap-4 border p-6.5">
+          <h2 class="font-display m-0 text-[26px] font-normal">Branding</h2>
+          <FormGroup
+            helper="Square image, shown filling a circle in the timeline. Use a transparent background so it sits on the theme colour."
+          >
             <FileInput v-model="logo" round empty-label="Upload logo" :disabled="loading" />
           </FormGroup>
         </section>
-        <section class="flex flex-col gap-4 rounded-panel border border-line bg-surface p-6.5">
-          <h2 class="m-0 font-display text-[26px] font-normal">Timeline</h2>
+        <section class="rounded-panel border-line bg-surface flex flex-col gap-4 border p-6.5">
+          <h2 class="font-display m-0 text-[26px] font-normal">Timeline</h2>
           <FormGroup label="Start date">
             <DatePicker v-model="form.startDate" :disabled="loading" />
           </FormGroup>
@@ -108,7 +119,11 @@ const copy = computed(() => getEntityFormCopy(ENTITY_NAME, Boolean(props.id), fo
 
 async function save() {
   if (!(await v$.value.$validate())) return entityForm.invalid()
-  await entityForm.save(props.id, { ...form.value, logo: logo.value?.file, removeLogo: isLogoRemoved(loaded.value, logo.value) })
+  await entityForm.save(props.id, {
+    ...form.value,
+    logo: logo.value?.file,
+    removeLogo: isLogoRemoved(loaded.value, logo.value),
+  })
 }
 
 async function remove() {

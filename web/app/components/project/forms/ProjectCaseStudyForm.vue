@@ -2,7 +2,10 @@
   <div class="flex flex-col gap-5.5">
     <FormGroup v-for="field in FIELDS" :key="field.key" :label="field.label" :errors="v$.form[field.key].$errors">
       <template #aside>
-        <span class="font-mono text-xs" :class="length(field.key) > CASE_STUDY_MAX_LENGTH ? 'text-danger' : 'text-muted'">
+        <span
+          class="font-mono text-xs"
+          :class="length(field.key) > CASE_STUDY_MAX_LENGTH ? 'text-danger' : 'text-muted'"
+        >
           {{ length(field.key) }} / {{ CASE_STUDY_MAX_LENGTH }}
         </span>
       </template>
@@ -53,7 +56,10 @@ const STATS_ERROR: ErrorObject = {
   $response: null,
   $uid: 'stats',
 }
-const TOO_LONG = helpers.withMessage(`Keep this under ${CASE_STUDY_MAX_LENGTH} characters`, maxLength(CASE_STUDY_MAX_LENGTH))
+const TOO_LONG = helpers.withMessage(
+  `Keep this under ${CASE_STUDY_MAX_LENGTH} characters`,
+  maxLength(CASE_STUDY_MAX_LENGTH),
+)
 const RULES = {
   form: {
     problemStatement: { maxLength: TOO_LONG },

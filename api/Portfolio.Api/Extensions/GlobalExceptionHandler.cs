@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Diagnostics;
+﻿using Microsoft.AspNetCore.Diagnostics;
 using Portfolio.Api.Exceptions;
 using Portfolio.Api.Types;
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex rounded-xl border border-line p-1" role="group" aria-label="View">
+  <div class="border-line flex rounded-xl border p-1" role="group" aria-label="View">
     <button
       v-for="option in OPTIONS"
       :key="option.value"

@@ -27,7 +27,8 @@ export function describeImageFit(size: ImageSize, spec: ImageSpec): string | und
   if (wrongShape) {
     return `It isn't ${spec.ratioLabel}, so about ${Math.round(croppedShare(size, spec.ratio) * 100)}% will be cropped.`
   }
-  if (tooSmall) return `${size.width}×${size.height} is smaller than the recommended ${recommended}, so it may look soft.`
+  if (tooSmall)
+    return `${size.width}×${size.height} is smaller than the recommended ${recommended}, so it may look soft.`
   return undefined
 }
 

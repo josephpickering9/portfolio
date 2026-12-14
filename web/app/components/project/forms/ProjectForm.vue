@@ -8,20 +8,44 @@
     @save="save"
     @delete="remove"
   >
-    <div v-if="projectStore.projectLoading" class="skeleton-pulse h-130 rounded-panel border border-line bg-surface" aria-hidden="true" />
-    <div v-else class="rounded-panel border border-line bg-surface">
+    <div
+      v-if="projectStore.projectLoading"
+      class="skeleton-pulse rounded-panel border-line bg-surface h-130 border"
+      aria-hidden="true"
+    />
+    <div v-else class="rounded-panel border-line bg-surface border">
       <Tabs v-model:active-tab="activeTab" :tabs="tabItems" />
       <div class="p-7">
-        <div v-show="activeTab === Tab.General" :id="tabPanelId(Tab.General)" role="tabpanel" :aria-labelledby="tabId(Tab.General)">
+        <div
+          v-show="activeTab === Tab.General"
+          :id="tabPanelId(Tab.General)"
+          role="tabpanel"
+          :aria-labelledby="tabId(Tab.General)"
+        >
           <ProjectGeneralForm ref="general" v-model="form" :disabled="loading" />
         </div>
-        <div v-show="activeTab === Tab.Description" :id="tabPanelId(Tab.Description)" role="tabpanel" :aria-labelledby="tabId(Tab.Description)">
+        <div
+          v-show="activeTab === Tab.Description"
+          :id="tabPanelId(Tab.Description)"
+          role="tabpanel"
+          :aria-labelledby="tabId(Tab.Description)"
+        >
           <ProjectDescriptionForm ref="description" v-model="form" :project-id="projectId" :disabled="loading" />
         </div>
-        <div v-show="activeTab === Tab.CaseStudy" :id="tabPanelId(Tab.CaseStudy)" role="tabpanel" :aria-labelledby="tabId(Tab.CaseStudy)">
+        <div
+          v-show="activeTab === Tab.CaseStudy"
+          :id="tabPanelId(Tab.CaseStudy)"
+          role="tabpanel"
+          :aria-labelledby="tabId(Tab.CaseStudy)"
+        >
           <ProjectCaseStudyForm ref="caseStudy" v-model="form" :disabled="loading" />
         </div>
-        <div v-show="activeTab === Tab.Images" :id="tabPanelId(Tab.Images)" role="tabpanel" :aria-labelledby="tabId(Tab.Images)">
+        <div
+          v-show="activeTab === Tab.Images"
+          :id="tabPanelId(Tab.Images)"
+          role="tabpanel"
+          :aria-labelledby="tabId(Tab.Images)"
+        >
           <ProjectImagesForm ref="images" v-model="form" v-model:images="imageSlots" :disabled="loading" />
         </div>
         <div

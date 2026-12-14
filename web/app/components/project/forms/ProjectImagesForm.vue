@@ -8,8 +8,8 @@
 
     <div v-for="gallery in GALLERIES" :key="gallery.key" class="flex flex-col gap-3">
       <div class="flex items-baseline justify-between gap-3">
-        <span class="eyebrow tracking-[0.05em] text-muted">{{ gallery.label }} ({{ images[gallery.key].length }})</span>
-        <span class="text-[13px] text-muted">Drag to reorder</span>
+        <span class="eyebrow text-muted tracking-[0.05em]">{{ gallery.label }} ({{ images[gallery.key].length }})</span>
+        <span class="text-muted text-[13px]">Drag to reorder</span>
       </div>
       <FileInputList
         v-model="images[gallery.key]"
@@ -18,7 +18,7 @@
         :spec="gallery.spec"
         :disabled="disabled"
       />
-      <span class="text-[13px] text-muted">{{ gallery.hint }}</span>
+      <span class="text-muted text-[13px]">{{ gallery.hint }}</span>
     </div>
 
     <Toggle
@@ -70,7 +70,14 @@ const SINGLE_SLOTS: { key: 'banner' | 'card'; label: string; aspect: string; hin
   },
 ]
 
-const GALLERIES: { key: 'desktop' | 'mobile'; label: string; width: number; aspect: string; hint: string; spec: ImageSpec }[] = [
+const GALLERIES: {
+  key: 'desktop' | 'mobile'
+  label: string
+  width: number
+  aspect: string
+  hint: string
+  spec: ImageSpec
+}[] = [
   {
     key: 'desktop',
     label: 'Desktop',
@@ -79,7 +86,14 @@ const GALLERIES: { key: 'desktop' | 'mobile'; label: string; width: number; aspe
     hint: `${describeSpec(imageSpecs.desktop)}. The first one is the case-study hero.`,
     spec: imageSpecs.desktop,
   },
-  { key: 'mobile', label: 'Mobile', width: 110, aspect: '9 / 19.5', hint: `${describeSpec(imageSpecs.mobile)}.`, spec: imageSpecs.mobile },
+  {
+    key: 'mobile',
+    label: 'Mobile',
+    width: 110,
+    aspect: '9 / 19.5',
+    hint: `${describeSpec(imageSpecs.mobile)}.`,
+    spec: imageSpecs.mobile,
+  },
 ]
 
 const showMockup = computed({

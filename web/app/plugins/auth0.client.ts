@@ -33,7 +33,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   async function syncSession(auth: Auth0Client): Promise<boolean> {
     try {
       isAuthenticated.value = await auth.isAuthenticated()
-      if (isAuthenticated.value) client.setConfig({ headers: { Authorization: `Bearer ${await auth.getTokenSilently()}` } })
+      if (isAuthenticated.value)
+        client.setConfig({ headers: { Authorization: `Bearer ${await auth.getTokenSilently()}` } })
     } catch {
       isAuthenticated.value = false
     }

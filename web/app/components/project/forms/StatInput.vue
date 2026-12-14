@@ -5,18 +5,18 @@
         :value="stat.value"
         placeholder="240+"
         :aria-label="`Stat ${index + 1} value`"
-        class="min-w-0 flex-[0_1_140px] rounded-field border bg-bg px-3.5 py-2.75 text-[15px] text-text outline-none focus:border-accent"
+        class="rounded-field bg-bg text-text focus:border-accent min-w-0 flex-[0_1_140px] border px-3.5 py-2.75 text-[15px] outline-none"
         :class="hasError(index, 'value') ? 'border-danger' : 'border-line'"
         @input="update(index, 'value', ($event.target as HTMLInputElement).value)"
-      >
+      />
       <input
         :value="stat.label"
         placeholder="gigs logged"
         :aria-label="`Stat ${index + 1} label`"
-        class="min-w-0 flex-[1_1_220px] rounded-field border bg-bg px-3.5 py-2.75 text-[15px] text-text outline-none focus:border-accent"
+        class="rounded-field bg-bg text-text focus:border-accent min-w-0 flex-[1_1_220px] border px-3.5 py-2.75 text-[15px] outline-none"
         :class="hasError(index, 'label') ? 'border-danger' : 'border-line'"
         @input="update(index, 'label', ($event.target as HTMLInputElement).value)"
-      >
+      />
       <RowRemoveButton label="Remove stat" @click="remove(index)" />
     </div>
     <FormButton label="Add stat" variant="dashed" icon="mdi:plus" @click="add" />

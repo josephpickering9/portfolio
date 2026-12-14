@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using Google.Apis.Auth.OAuth2;
 
 namespace Portfolio.Api.Services.VertexAi;

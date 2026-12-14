@@ -1,4 +1,4 @@
-namespace Portfolio.Api.Types;
+﻿namespace Portfolio.Api.Types;
 
 public readonly record struct Result
 {

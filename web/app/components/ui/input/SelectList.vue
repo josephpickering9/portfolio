@@ -13,7 +13,7 @@
     </select>
     <Icon
       name="heroicons:chevron-down"
-      class="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-muted"
+      class="text-muted pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2"
       aria-hidden="true"
     />
   </div>

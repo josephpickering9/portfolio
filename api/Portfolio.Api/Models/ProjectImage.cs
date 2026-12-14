@@ -18,7 +18,7 @@ public sealed class ProjectImage
     public bool IsOptimised { get; set; } = false;
 
     public ProjectId ProjectId { get; set; }
-    [Required] [JsonIgnore] public Project? Project { get; set; }
+    [Required][JsonIgnore] public Project? Project { get; set; }
 }
 
 public enum ImageType

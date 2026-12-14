@@ -6,30 +6,30 @@
           :value="repository.title"
           placeholder="Frontend"
           :aria-label="`Repository ${index + 1} title`"
-          class="min-w-0 flex-[0_1_180px] rounded-field border bg-bg px-3.5 py-2.75 text-[15px] text-text outline-none focus:border-accent"
+          class="rounded-field bg-bg text-text focus:border-accent min-w-0 flex-[0_1_180px] border px-3.5 py-2.75 text-[15px] outline-none"
           :class="errorFor(index, 'title') ? 'border-danger' : 'border-line'"
           @input="update(index, 'title', ($event.target as HTMLInputElement).value)"
-        >
+        />
         <div
-          class="flex flex-[1_1_300px] items-center gap-2.5 rounded-field border bg-bg px-3.5 focus-within:border-accent"
+          class="rounded-field bg-bg focus-within:border-accent flex flex-[1_1_300px] items-center gap-2.5 border px-3.5"
           :class="errorFor(index, 'url') ? 'border-danger' : 'border-line'"
         >
-          <Icon name="mdi:github" class="shrink-0 text-muted" />
+          <Icon name="mdi:github" class="text-muted shrink-0" />
           <input
             :value="repository.url"
             placeholder="https://github.com/…"
             :aria-label="`Repository ${index + 1} URL`"
-            class="min-w-0 flex-1 border-0 bg-transparent py-2.75 text-[15px] text-text outline-none"
+            class="text-text min-w-0 flex-1 border-0 bg-transparent py-2.75 text-[15px] outline-none"
             @input="update(index, 'url', ($event.target as HTMLInputElement).value)"
-          >
+          />
         </div>
         <RowRemoveButton label="Remove repository" @click="remove(index)" />
       </div>
-      <span v-if="errorFor(index, 'url') || errorFor(index, 'title')" class="text-[13px] text-danger" role="alert">
+      <span v-if="errorFor(index, 'url') || errorFor(index, 'title')" class="text-danger text-[13px]" role="alert">
         {{ errorFor(index, 'title') || errorFor(index, 'url') }}
       </span>
     </div>
-    <span v-if="!modelValue.length" class="text-sm text-muted">
+    <span v-if="!modelValue.length" class="text-muted text-sm">
       No repositories linked. Public repos appear as buttons on the case study.
     </span>
     <FormButton label="Add repository" variant="dashed" icon="mdi:plus" @click="add" />

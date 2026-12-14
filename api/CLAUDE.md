@@ -69,6 +69,7 @@ Established by an audit-driven cleanup pass (see `docs/CODE_QUALITY_BACKLOG.md` 
 - **C# style:** `is null` / `is not null`; `record` for DTOs, requests and value objects (options classes bound from config may stay classes); `IReadOnlyList<T>` for collection return types; strongly-typed IDs on every entity/DTO `Id` — the one exception is `VertexCitation.Id`, a polymorphic `Guid?` paired with its `FeatureType` discriminator and converted to the matching typed ID at the service boundary.
 - **Top-of-file `using` directives over inline fully-qualified type references.** Add the `using` rather than writing `System.Text.Json.JsonSerializer.Serialize(...)` inline.
 - **Structured logging on failure paths.** Inject `ILogger<T>` via the primary constructor and log write-path `Result` failures (`LogWarning`, with the entity ID as a named property, e.g. `logger.LogWarning("Tag {TagId} not found for update.", id)`) and caught exceptions (`LogError`, with the exception). A not-found on a public read (`GET` by id or slug) is not logged — crawlers and stale links make it noise, and the 404 is already in the request log. Don't log the happy path — match the restraint already shown in `Services/VertexAi/`. Never string-interpolate log messages; always named properties, so they stay queryable as structured fields.
+- **Naming is explicit.** `GetUpcomingEventsByVenueId` beats `GetEvents`; booleans read as questions; collections are plural; abbreviations limited to `id`, `url`, `dto`, `db`.
 - **No magic values.** A literal with business meaning (a status string, a numeric limit) should be a named constant or enum member, not a bare literal at the call site.
 
 ## Structure
@@ -99,7 +100,8 @@ xUnit + Moq + `NetArchTest.Rules` + Testcontainers, tests live in `Portfolio.Api
 
 Every new feature needs happy-path, not-found/empty, upstream-failure (where it calls Vertex or another external service) and 401/403 (for `[Authorize]` endpoints) tests.
 
-## Style rules (`.editorconfig`)
+## Style rules (`api/.editorconfig`)
+`dotnet format Portfolio.sln --verify-no-changes` runs in CI, so run `dotnet format Portfolio.sln` before pushing. Review what it changes: its analyzer fixes are not always safe (it once rewrote the test cleaner's `ExecuteSqlRawAsync` to `ExecuteSqlAsync`, which parameterised table names and broke `TRUNCATE`).
 4-space indent, UTF-8 BOM, trailing whitespace trimmed, `var` preferred everywhere, interfaces must be `I`-prefixed. `is null` / `is not null` — never `== null`.
 
 ## Running locally

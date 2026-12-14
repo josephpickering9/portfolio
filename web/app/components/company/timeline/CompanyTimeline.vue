@@ -1,5 +1,5 @@
 <template>
-  <ol class="m-0 ml-1.5 list-none border-l border-line p-0 pt-1">
+  <ol class="border-line m-0 ml-1.5 list-none border-l p-0 pt-1">
     <template v-if="loading">
       <li v-for="n in SKELETON_COUNT" :key="n" class="pb-13 pl-9">
         <Skeleton />
@@ -13,11 +13,13 @@
       data-testid="company-timeline-item"
     >
       <span
-        class="absolute top-4 -left-1.75 size-3.25 rounded-full border-2 border-accent bg-bg shadow-[0_0_16px_var(--glow)]"
+        class="border-accent bg-bg absolute top-4 -left-1.75 size-3.25 rounded-full border-2 shadow-[0_0_16px_var(--glow)]"
         aria-hidden="true"
       />
       <div class="flex flex-wrap items-center gap-4">
-        <div class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-surface2">
+        <div
+          class="border-line bg-surface2 flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border"
+        >
           <NuxtImg
             v-if="company.logo"
             format="webp"
@@ -36,14 +38,18 @@
             :href="company.website || undefined"
             :target="company.website ? '_blank' : undefined"
             :rel="company.website ? 'noopener noreferrer' : undefined"
-            class="font-display text-[32px] leading-none text-text"
+            class="font-display text-text text-[32px] leading-none"
           >
             {{ company.name }}
           </component>
-          <span class="font-mono text-[13px] text-muted">{{ formatDateRange(company.startDate, company.endDate) || UNDATED_LABEL }}</span>
+          <span class="text-muted font-mono text-[13px]">
+            {{ formatDateRange(company.startDate, company.endDate) || UNDATED_LABEL }}
+          </span>
         </div>
         <ClientOnly>
-          <NuxtLink v-if="isAuthenticated" :to="`/companies/${company.id}/update`" class="ml-auto text-sm text-muted">Edit</NuxtLink>
+          <NuxtLink v-if="isAuthenticated" :to="`/companies/${company.id}/update`" class="text-muted ml-auto text-sm">
+            Edit
+          </NuxtLink>
         </ClientOnly>
       </div>
       <div class="rich-text max-w-170 leading-[1.7]" v-html="company.description" />
@@ -52,7 +58,7 @@
           v-for="project in projectsByCompany[company.id]"
           :key="project.id"
           :to="`/projects/${project.slug}`"
-          class="rounded-full bg-surface2 px-3 py-1.5 text-[13px] text-text transition-colors duration-200 hover:bg-accent hover:text-accent-ink"
+          class="bg-surface2 text-text hover:bg-accent hover:text-accent-ink rounded-full px-3 py-1.5 text-[13px] transition-colors duration-200"
           data-testid="company-project-link"
         >
           {{ project.title }}

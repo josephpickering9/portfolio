@@ -15,5 +15,5 @@ public sealed class ProjectStat
     public int? Order { get; set; }
 
     public ProjectId ProjectId { get; set; }
-    [Required] [JsonIgnore] public Project? Project { get; set; }
+    [Required][JsonIgnore] public Project? Project { get; set; }
 }

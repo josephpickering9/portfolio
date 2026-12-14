@@ -1,9 +1,9 @@
-using System.Net;
+﻿using System.Net;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Portfolio.Api.Extensions;
-using Portfolio.Api.Requests;
 using Portfolio.Api.Models;
+using Portfolio.Api.Requests;
 using Portfolio.Api.Tests.Fixtures;
 using Portfolio.Api.Types;
 using Xunit;

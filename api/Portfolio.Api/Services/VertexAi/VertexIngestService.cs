@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using Portfolio.Api.Models;
 
 namespace Portfolio.Api.Services.VertexAi;

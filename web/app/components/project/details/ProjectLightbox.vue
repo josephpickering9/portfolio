@@ -2,15 +2,16 @@
   <dialog
     ref="dialog"
     aria-label="Screenshot viewer"
-    class="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-text backdrop:bg-[oklch(0_0_0/0.88)] backdrop:backdrop-blur-sm"
+    class="text-text m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-[oklch(0_0_0/0.88)] backdrop:backdrop-blur-sm"
     data-testid="project-lightbox"
     @cancel.prevent="close"
     @keydown="onKeydown"
   >
     <div v-if="current" class="flex h-full flex-col">
       <header class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <p class="m-0 font-mono text-xs tracking-wide text-muted" aria-live="polite" data-testid="lightbox-position">
-          <span class="text-text">{{ index + 1 }}</span> / {{ images.length }}
+        <p class="text-muted m-0 font-mono text-xs tracking-wide" aria-live="polite" data-testid="lightbox-position">
+          <span class="text-text">{{ index + 1 }}</span>
+          / {{ images.length }}
           <span class="ml-2 hidden sm:inline">— {{ current.alt }}</span>
         </p>
         <div class="flex items-center gap-1">
@@ -18,14 +19,14 @@
             :href="current.src"
             target="_blank"
             rel="noopener noreferrer"
-            class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface2 hover:text-text"
+            class="text-muted hover:bg-surface2 hover:text-text grid size-10 place-items-center rounded-full transition-colors"
             aria-label="Open original image in new tab"
           >
             <Icon name="mdi:open-in-new" class="size-5" />
           </a>
           <button
             type="button"
-            class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface2 hover:text-text"
+            class="text-muted hover:bg-surface2 hover:text-text grid size-10 place-items-center rounded-full transition-colors"
             aria-label="Close viewer"
             data-testid="lightbox-close"
             @click="close"
@@ -46,8 +47,8 @@
           format="webp"
           :src="current.src"
           :alt="current.alt"
-          class="max-h-full max-w-full rounded-card object-contain shadow-glow-lg select-none"
-          :class="{ 'border border-line': current.kind === 'mobile' }"
+          class="rounded-card shadow-glow-lg max-h-full max-w-full object-contain select-none"
+          :class="{ 'border-line border': current.kind === 'mobile' }"
           draggable="false"
           data-testid="lightbox-image"
         />
@@ -55,7 +56,7 @@
         <template v-if="hasMultiple">
           <button
             type="button"
-            class="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface/80 text-text backdrop-blur-sm transition-colors hover:border-accent hover:text-accent sm:left-5"
+            class="border-line bg-surface/80 text-text hover:border-accent hover:text-accent absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border backdrop-blur-sm transition-colors sm:left-5"
             aria-label="Previous screenshot"
             data-testid="lightbox-prev"
             @click="step(-1)"
@@ -64,7 +65,7 @@
           </button>
           <button
             type="button"
-            class="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface/80 text-text backdrop-blur-sm transition-colors hover:border-accent hover:text-accent sm:right-5"
+            class="border-line bg-surface/80 text-text hover:border-accent hover:text-accent absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border backdrop-blur-sm transition-colors sm:right-5"
             aria-label="Next screenshot"
             data-testid="lightbox-next"
             @click="step(1)"
@@ -187,4 +188,3 @@ watch(
   },
 )
 </script>
-

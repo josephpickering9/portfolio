@@ -1,8 +1,8 @@
 <template>
-  <label class="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-line bg-bg px-4.5 py-4">
+  <label class="border-line bg-bg flex cursor-pointer items-center justify-between gap-4 rounded-xl border px-4.5 py-4">
     <span class="flex flex-col gap-0.5">
       <span class="font-medium">{{ label }}</span>
-      <span v-if="description" class="text-[13px] text-muted">{{ description }}</span>
+      <span v-if="description" class="text-muted text-[13px]">{{ description }}</span>
     </span>
     <button
       type="button"
@@ -15,7 +15,7 @@
     >
       <span
         class="absolute top-0.75 size-5.5 rounded-full transition-[left] duration-200"
-        :class="modelValue ? 'left-5.75 bg-accent-ink' : 'left-0.75 bg-muted'"
+        :class="modelValue ? 'bg-accent-ink left-5.75' : 'bg-muted left-0.75'"
       />
     </button>
   </label>

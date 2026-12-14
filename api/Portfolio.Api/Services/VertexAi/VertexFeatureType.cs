@@ -1,4 +1,4 @@
-namespace Portfolio.Api.Services.VertexAi;
+﻿namespace Portfolio.Api.Services.VertexAi;
 
 public enum VertexFeatureType
 {

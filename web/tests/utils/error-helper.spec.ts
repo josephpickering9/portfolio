@@ -18,7 +18,9 @@ const axiosError = (status: number | undefined, data: unknown) => ({
 
 describe('extractErrorCode', () => {
   it('reads the code from an unwrapped API failure', () => {
-    expect(extractErrorCode(new ApiRequestError({ error: ErrorCodes.ProjectNotFound }, 404))).toBe(ErrorCodes.ProjectNotFound)
+    expect(extractErrorCode(new ApiRequestError({ error: ErrorCodes.ProjectNotFound }, 404))).toBe(
+      ErrorCodes.ProjectNotFound,
+    )
   })
 
   it('reads the code from an axios response body', () => {

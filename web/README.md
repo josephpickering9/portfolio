@@ -133,7 +133,7 @@ E2E coverage is the public flows (home, project search/filter, project details, 
 
 ## Linting
 
-ESLint is enforced via a Husky pre-commit hook and CI; Prettier (`.prettierrc.json`) is editor formatting only.
+ESLint and Prettier are enforced via a Husky pre-commit hook and CI (`yarn lint:full`, `yarn format:check`).
 
 ```bash
 yarn lint          # Lint staged files

@@ -1,7 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Npgsql;
-using Testcontainers.PostgreSql;
 using Portfolio.Api.Services;
+using Testcontainers.PostgreSql;
 
 namespace Portfolio.Api.Tests.Fixtures;
 

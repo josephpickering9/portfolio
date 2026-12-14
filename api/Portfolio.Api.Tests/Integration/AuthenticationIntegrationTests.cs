@@ -1,6 +1,6 @@
-using System.Net;
-using Portfolio.Api.Types;
+﻿using System.Net;
 using Portfolio.Api.Tests.Fixtures;
+using Portfolio.Api.Types;
 using Xunit;
 
 namespace Portfolio.Api.Tests.Integration;

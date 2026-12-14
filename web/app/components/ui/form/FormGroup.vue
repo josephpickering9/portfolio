@@ -1,14 +1,19 @@
 <template>
   <div class="flex min-w-0 flex-col gap-2">
     <div v-if="label || $slots['aside']" class="flex items-baseline justify-between gap-3">
-      <component :is="labelTag" :for="labelTag === 'label' ? context.id : undefined" class="eyebrow tracking-[0.05em] text-muted">
-        {{ label }}<template v-if="required"> *</template>
+      <component
+        :is="labelTag"
+        :for="labelTag === 'label' ? context.id : undefined"
+        class="eyebrow text-muted tracking-[0.05em]"
+      >
+        {{ label }}
+        <template v-if="required">*</template>
       </component>
       <slot name="aside" />
     </div>
     <slot />
-    <span v-if="error" class="text-[13px] text-danger" role="alert">{{ error }}</span>
-    <span v-else-if="helper" class="text-[13px] text-muted">{{ helper }}</span>
+    <span v-if="error" class="text-danger text-[13px]" role="alert">{{ error }}</span>
+    <span v-else-if="helper" class="text-muted text-[13px]">{{ helper }}</span>
   </div>
 </template>
 

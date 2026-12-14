@@ -1,7 +1,7 @@
-using Microsoft.Extensions.Caching.Memory;
+﻿using Microsoft.Extensions.Caching.Memory;
 using Portfolio.Api.Models;
-using Portfolio.Api.Requests;
 using Portfolio.Api.Repositories;
+using Portfolio.Api.Requests;
 using Portfolio.Api.Services;
 using Portfolio.Api.Tests;
 using Xunit;

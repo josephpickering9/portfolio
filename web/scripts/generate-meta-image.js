@@ -14,88 +14,100 @@
 // puppeteer is deliberately not a declared dependency (it downloads Chromium on
 // install) — install it ad hoc and point NODE_PATH at it to run this script.
 
-const puppeteer = require('puppeteer');
-const https = require('https');
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
+const puppeteer = require('puppeteer')
+const https = require('https')
+const http = require('http')
+const fs = require('fs')
+const path = require('path')
 
 // --- config -----------------------------------------------------------
-const args = process.argv.slice(2);
+const args = process.argv.slice(2)
 const getArg = (flag, fallback) => {
-  const i = args.indexOf(flag);
-  return i !== -1 ? args[i + 1] : fallback;
-};
-const API_BASE = getArg('--api', 'http://localhost:5105');
-const OUT_PATH = path.resolve(__dirname, '..', getArg('--out', 'public/meta.png'));
+  const i = args.indexOf(flag)
+  return i !== -1 ? args[i + 1] : fallback
+}
+const API_BASE = getArg('--api', 'http://localhost:5105')
+const OUT_PATH = path.resolve(__dirname, '..', getArg('--out', 'public/meta.png'))
 const INCLUDE_SLUGS = new Set(
-  (getArg('--include', '') || '').split(',').map(s => s.trim()).filter(Boolean)
-);
-const FONTS_DIR = path.resolve(__dirname, '..', 'public', 'fonts');
+  (getArg('--include', '') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
+)
+const FONTS_DIR = path.resolve(__dirname, '..', 'public', 'fonts')
 
-const WIDTH = 1200;
-const HEIGHT = 630;
-const LOGO_SIZE = 40;
+const WIDTH = 1200
+const HEIGHT = 630
+const LOGO_SIZE = 40
 
 // --- helpers ----------------------------------------------------------
 function fetchJson(url) {
   return new Promise((resolve, reject) => {
-    const mod = url.startsWith('https') ? https : http;
-    mod.get(url, (res) => {
-      let data = '';
-      res.on('data', (c) => (data += c));
-      res.on('end', () => {
-        try { resolve(JSON.parse(data)); }
-        catch (e) { reject(new Error(`JSON parse error for ${url}: ${e.message}`)); }
-      });
-    }).on('error', reject);
-  });
+    const mod = url.startsWith('https') ? https : http
+    mod
+      .get(url, (res) => {
+        let data = ''
+        res.on('data', (c) => (data += c))
+        res.on('end', () => {
+          try {
+            resolve(JSON.parse(data))
+          } catch (e) {
+            reject(new Error(`JSON parse error for ${url}: ${e.message}`))
+          }
+        })
+      })
+      .on('error', reject)
+  })
 }
 
 function logoUrl(filename) {
-  return `${API_BASE}/media/uploads/${filename}`;
+  return `${API_BASE}/media/uploads/${filename}`
 }
 
 function fontFace(family, file, style = 'normal') {
-  const data = fs.readFileSync(path.join(FONTS_DIR, file)).toString('base64');
+  const data = fs.readFileSync(path.join(FONTS_DIR, file)).toString('base64')
   return `@font-face { font-family: '${family}'; font-style: ${style}; font-weight: 100 900;
-    src: url(data:font/woff2;base64,${data}) format('woff2'); }`;
+    src: url(data:font/woff2;base64,${data}) format('woff2'); }`
 }
 
 function collectLogos(projects, companies) {
-  const companiesWithLogo = new Set(companies.filter(c => c.logo).map(c => c.id));
-  const items = [];
+  const companiesWithLogo = new Set(companies.filter((c) => c.logo).map((c) => c.id))
+  const items = []
 
   for (const company of companies) {
-    if (company.logo) items.push({ name: company.name, url: logoUrl(company.logo) });
+    if (company.logo) items.push({ name: company.name, url: logoUrl(company.logo) })
   }
 
   for (const project of projects) {
     if (project.logoUrl && !companiesWithLogo.has(project.companyId)) {
-      items.push({ name: project.title, url: logoUrl(project.logoUrl) });
+      items.push({ name: project.title, url: logoUrl(project.logoUrl) })
     }
   }
 
-  const includedSlugs = [];
+  const includedSlugs = []
   for (const project of projects) {
-    if (INCLUDE_SLUGS.has(project.slug) && project.logoUrl && !items.some(i => i.url === logoUrl(project.logoUrl))) {
-      items.push({ name: project.title, url: logoUrl(project.logoUrl) });
-      includedSlugs.push(project.slug);
+    if (INCLUDE_SLUGS.has(project.slug) && project.logoUrl && !items.some((i) => i.url === logoUrl(project.logoUrl))) {
+      items.push({ name: project.title, url: logoUrl(project.logoUrl) })
+      includedSlugs.push(project.slug)
     }
   }
-  const missing = [...INCLUDE_SLUGS].filter(s => !includedSlugs.includes(s));
-  if (missing.length) console.warn(`Warning: no logo found for slugs: ${missing.join(', ')}`);
+  const missing = [...INCLUDE_SLUGS].filter((s) => !includedSlugs.includes(s))
+  if (missing.length) console.warn(`Warning: no logo found for slugs: ${missing.join(', ')}`)
 
-  return items;
+  return items
 }
 
 // --- build HTML -------------------------------------------------------
 function buildHtml(logos) {
-  const logoCells = logos.map(({ name, url }) => /* html */`
+  const logoCells = logos
+    .map(
+      ({ name, url }) => /* html */ `
     <img src="${url}" alt="${name}" onerror="this.style.display='none'" />
-  `).join('\n');
+  `,
+    )
+    .join('\n')
 
-  return /* html */`<!DOCTYPE html>
+  return /* html */ `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8"/>
@@ -193,37 +205,34 @@ function buildHtml(logos) {
     <div class="logos">${logoCells}</div>
   </div>
 </body>
-</html>`;
+</html>`
 }
 
 // --- main -------------------------------------------------------------
 async function main() {
-  console.log(`Fetching data from ${API_BASE}…`);
+  console.log(`Fetching data from ${API_BASE}…`)
 
-  const [projects, companies] = await Promise.all([
-    fetchJson(`${API_BASE}/project`),
-    fetchJson(`${API_BASE}/company`),
-  ]);
+  const [projects, companies] = await Promise.all([fetchJson(`${API_BASE}/project`), fetchJson(`${API_BASE}/company`)])
 
-  const logos = collectLogos(projects, companies);
+  const logos = collectLogos(projects, companies)
   if (logos.length === 0) {
-    console.error('No logos found — check that the API is running and has data.');
-    process.exit(1);
+    console.error('No logos found — check that the API is running and has data.')
+    process.exit(1)
   }
-  console.log(`Found ${logos.length} logos`);
+  console.log(`Found ${logos.length} logos`)
 
-  const browser = await puppeteer.launch({ headless: true });
-  const page = await browser.newPage();
-  await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 2 });
-  await page.setContent(buildHtml(logos), { waitUntil: 'networkidle0' });
-  await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: OUT_PATH });
-  await browser.close();
+  const browser = await puppeteer.launch({ headless: true })
+  const page = await browser.newPage()
+  await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 2 })
+  await page.setContent(buildHtml(logos), { waitUntil: 'networkidle0' })
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({ path: OUT_PATH })
+  await browser.close()
 
-  console.log(`Saved ${WIDTH * 2}x${HEIGHT * 2} image to ${OUT_PATH}`);
+  console.log(`Saved ${WIDTH * 2}x${HEIGHT * 2} image to ${OUT_PATH}`)
 }
 
 main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+  console.error(err)
+  process.exit(1)
+})

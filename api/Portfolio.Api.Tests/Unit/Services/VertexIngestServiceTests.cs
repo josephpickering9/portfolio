@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using Moq;
 using Portfolio.Api.Models;
 using Portfolio.Api.Services.VertexAi;

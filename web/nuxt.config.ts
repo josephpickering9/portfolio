@@ -52,7 +52,13 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'mask-icon', href: '/mask-icon.svg', color: '#1D232A' },
-        { rel: 'preload', href: '/fonts/InstrumentSerif-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
+        {
+          rel: 'preload',
+          href: '/fonts/InstrumentSerif-Regular.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: '',
+        },
         { rel: 'preload', href: '/fonts/Geist-Variable.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'preload', href: '/fonts/GeistMono-Variable.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
       ],
@@ -130,18 +136,19 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/image',
     'nuxt-security',
-    ['nuxt-umami', {
-      id: process.env['NUXT_PUBLIC_UMAMI_ID'] ?? '',
-      host: UMAMI_HOST,
-      autoTrack: true,
-      ignoreLocalhost: true,
-    }],
+    [
+      'nuxt-umami',
+      {
+        id: process.env['NUXT_PUBLIC_UMAMI_ID'] ?? '',
+        host: UMAMI_HOST,
+        autoTrack: true,
+        ignoreLocalhost: true,
+      },
+    ],
   ],
 
   vite: {
-    plugins: [
-      (await import('@tailwindcss/vite')).default(),
-    ],
+    plugins: [(await import('@tailwindcss/vite')).default()],
     optimizeDeps: {
       include: [
         '@vue/devtools-core',
@@ -196,7 +203,8 @@ export default defineNuxtConfig({
     manifest: {
       name: 'Joseph Pickering — Portfolio',
       short_name: 'Portfolio',
-      description: 'Joseph Pickering, full stack developer. Selected work, case studies and an AI search over my projects.',
+      description:
+        'Joseph Pickering, full stack developer. Selected work, case studies and an AI search over my projects.',
       theme_color: '#1D232A',
       icons: [
         {

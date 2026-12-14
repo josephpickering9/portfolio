@@ -1,8 +1,12 @@
 <template>
-  <dl v-if="sortedStats.length" class="m-0 flex flex-wrap gap-x-10 gap-y-6 border-t border-line pt-6" data-testid="project-stats">
+  <dl
+    v-if="sortedStats.length"
+    class="border-line m-0 flex flex-wrap gap-x-10 gap-y-6 border-t pt-6"
+    data-testid="project-stats"
+  >
     <div v-for="stat in sortedStats" :key="stat.id" class="flex flex-col gap-1" data-testid="project-stat">
-      <dt class="eyebrow order-2 text-muted">{{ stat.label }}</dt>
-      <dd class="order-1 m-0 font-display text-[44px] leading-none text-text">{{ stat.value }}</dd>
+      <dt class="eyebrow text-muted order-2">{{ stat.label }}</dt>
+      <dd class="font-display text-text order-1 m-0 text-[44px] leading-none">{{ stat.value }}</dd>
     </div>
   </dl>
 </template>

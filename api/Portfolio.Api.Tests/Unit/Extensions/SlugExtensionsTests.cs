@@ -1,4 +1,4 @@
-using Portfolio.Api.Extensions;
+﻿using Portfolio.Api.Extensions;
 using Xunit;
 
 namespace Portfolio.Api.Tests.Unit.Extensions;

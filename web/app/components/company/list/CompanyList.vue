@@ -16,7 +16,12 @@
       message="Couldn't load companies. Check your connection and try again."
       @retry="load"
     />
-    <CompanyTimeline v-else :companies="companyStore.companies" :projects="projectStore.projects" :loading="companyStore.companiesPending" />
+    <CompanyTimeline
+      v-else
+      :companies="companyStore.companies"
+      :projects="projectStore.projects"
+      :loading="companyStore.companiesPending"
+    />
   </div>
 </template>
 

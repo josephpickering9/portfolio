@@ -1,4 +1,4 @@
-using Portfolio.Api.Models;
+﻿using Portfolio.Api.Models;
 using Xunit;
 
 namespace Portfolio.Api.Tests.Unit.Models;

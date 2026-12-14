@@ -1,17 +1,17 @@
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Portfolio.Api.Requests;
+using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
 using Portfolio.Api.Repositories;
-using ProjectRepositoryEntity = Portfolio.Api.Models.ProjectRepository;
-using ProjectRepository = Portfolio.Api.Repositories.ProjectRepository;
+using Portfolio.Api.Requests;
 using Portfolio.Api.Services;
-using Portfolio.Api.Types;
-using Portfolio.Api.Extensions;
 using Portfolio.Api.Tests;
+using Portfolio.Api.Types;
 using Xunit;
+using ProjectRepository = Portfolio.Api.Repositories.ProjectRepository;
+using ProjectRepositoryEntity = Portfolio.Api.Models.ProjectRepository;
 
 namespace Portfolio.Api.Tests.Unit.Services;
 
@@ -84,7 +84,7 @@ public class ProjectServiceTests : BaseServiceTests
         Assert.Equal("Visit Northumberland", result[1].Title);
         Assert.Equal("taxigoat", result[2].Title);
     }
-    
+
     [Fact]
     public async Task GetProjectAsync_ValidId_ReturnsProject()
     {

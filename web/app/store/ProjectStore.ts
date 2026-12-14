@@ -67,7 +67,9 @@ export const useProjectStore = defineStore('projectStore', {
       if (this.projectSaveForm.loading) return undefined
 
       const updated = await tryCatchFinally(ref(this.projectSaveForm), async () =>
-        unwrap(await putProjectById({ path: { id }, body: { createProject: project }, bodySerializer: serializeToFormData })),
+        unwrap(
+          await putProjectById({ path: { id }, body: { createProject: project }, bodySerializer: serializeToFormData }),
+        ),
       )
       if (updated) this.cacheProject(updated)
       return updated
@@ -88,7 +90,8 @@ export const useProjectStore = defineStore('projectStore', {
 
       const summary = toProjectSummary(project)
       const index = cached.findIndex((item) => item.id === project.id)
-      this.projectsForm.data = index === -1 ? [...cached, summary] : cached.map((item, i) => (i === index ? summary : item))
+      this.projectsForm.data =
+        index === -1 ? [...cached, summary] : cached.map((item, i) => (i === index ? summary : item))
     },
   },
 })

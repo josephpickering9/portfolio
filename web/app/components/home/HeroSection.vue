@@ -13,25 +13,29 @@
           width="104"
           height="104"
           loading="eager"
-          class="size-13 rounded-full border border-line object-cover"
+          class="border-line size-13 rounded-full border object-cover"
         />
-        <span class="font-mono text-[13px] tracking-[0.06em] text-muted uppercase" data-testid="hero-role">
+        <span class="text-muted font-mono text-[13px] tracking-[0.06em] uppercase" data-testid="hero-role">
           Senior Full-Stack Engineer · London · Open to work
         </span>
       </div>
 
-      <h1 class="m-0 font-display text-[clamp(56px,10vw,136px)] leading-[0.9] font-normal tracking-tight">
-        Joseph <span class="text-accent">Pickering</span>
+      <h1 class="font-display m-0 text-[clamp(56px,10vw,136px)] leading-[0.9] font-normal tracking-tight">
+        Joseph
+        <span class="text-accent">Pickering</span>
       </h1>
 
-      <p class="m-0 max-w-155 text-[19px] leading-[1.6] text-muted">
+      <p class="text-muted m-0 max-w-155 text-[19px] leading-[1.6]">
         {{ yearsExperience }} years working across the stack, from
-        <span class="text-text">Vue, React &amp; TypeScript</span> to <span class="text-text">.NET, C# &amp; Kotlin</span>.
+        <span class="text-text">Vue, React &amp; TypeScript</span>
+        to
+        <span class="text-text">.NET, C# &amp; Kotlin</span>
+        .
       </p>
 
       <HeroAiPrompt />
 
-      <div class="flex flex-wrap gap-5.5 text-sm text-muted">
+      <div class="text-muted flex flex-wrap gap-5.5 text-sm">
         <a
           v-for="link in contactLinks"
           :key="link.label"
