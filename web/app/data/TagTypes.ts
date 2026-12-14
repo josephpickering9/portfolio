@@ -14,4 +14,7 @@ export const tagTypeDefinitions: Record<TagType, TagTypeDefinition> = {
   [TagType.OTHER]: { label: 'Other', icon: 'heroicons:ellipsis-horizontal-circle' },
 }
 
-export const tagTypes: TagTypeValue[] = typedEntries(tagTypeDefinitions).map(([value, definition]) => ({ value, ...definition }))
+export const tagTypes: TagTypeValue[] = typedEntries(tagTypeDefinitions).map(([value, definition]) => ({
+  value,
+  ...definition,
+}))

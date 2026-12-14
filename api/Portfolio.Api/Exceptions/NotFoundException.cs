@@ -1,4 +1,4 @@
-namespace Portfolio.Api.Exceptions;
+﻿namespace Portfolio.Api.Exceptions;
 
 public sealed class NotFoundException : Exception
 {

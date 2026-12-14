@@ -26,13 +26,18 @@ export function getTagSummary(project: ProjectSummary): string {
 }
 
 export function pickBySlug(projects: ProjectSummary[], slugs: string[]): ProjectSummary[] {
-  return slugs.map((slug) => projects.find((project) => project.slug === slug)).filter((project) => project !== undefined)
+  return slugs
+    .map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project) => project !== undefined)
 }
 
 export function filterProjects(projects: ProjectSummary[], search: string, type?: TagType): ProjectSummary[] {
   return projects.filter((project) => {
     if (type && !project.tags.some((tag) => tag.type === type)) return false
-    return includesSearch([project.title, project.shortDescription, ...project.tags.map((tag) => tag.title)].join(' '), search)
+    return includesSearch(
+      [project.title, project.shortDescription, ...project.tags.map((tag) => tag.title)].join(' '),
+      search,
+    )
   })
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <div role="tablist" class="flex gap-1 overflow-x-auto border-b border-line p-2">
+  <div role="tablist" class="border-line flex gap-1 overflow-x-auto border-b p-2">
     <button
       v-for="(tab, index) in tabs"
       :id="tabId(index)"
@@ -13,7 +13,7 @@
       @click="emit('update:activeTab', index)"
     >
       {{ tab.label }}
-      <span v-if="tab.hasError" class="size-1.75 rounded-full bg-danger" aria-label="Has errors" />
+      <span v-if="tab.hasError" class="bg-danger size-1.75 rounded-full" aria-label="Has errors" />
     </button>
   </div>
 </template>

@@ -17,11 +17,13 @@
     "lint:full": "eslint .",
     "lint:commit": "eslint",
     "typecheck": "vue-tsc --noEmit",
+    "format": "prettier --write \"**/*.{ts,vue,js,mjs}\"",
+    "format:check": "prettier --check \"**/*.{ts,vue,js,mjs}\"",
     "generate-meta": "node scripts/generate-meta-image.js --include 'alnwick-castle,yorkshire-sculpture-park,storybook,beatcovidne,taxigoat,boiler-plan,visit-northumberland,glasgow-retina,research-portal,nightingale-design-research'",
     "test:coverage": "vitest run --coverage"
   },
   "lint-staged": {
-    "*.{js,vue,ts}": "yarn lint:commit"
+    "*.{js,mjs,vue,ts}": ["prettier --write", "yarn lint:commit"]
   },
   "resolutions": {
     "rollup": "^4.59.0",

@@ -1,9 +1,9 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
 using Portfolio.Api.Services;
-using Portfolio.Api.Types;
-using Portfolio.Api.Extensions;
 using Portfolio.Api.Tests.Fixtures;
+using Portfolio.Api.Types;
 using Xunit;
 
 namespace Portfolio.Api.Tests.Unit.Services;
@@ -45,7 +45,7 @@ public abstract class BaseServiceTests : IAsyncLifetime
         await Context.DisposeAsync();
         if (_connectionString is not null) await TestDatabase.DropAsync(_connectionString);
     }
-    
+
     private async Task SeedDatabase()
     {
         Context.Tag.AddRange(await GetTestTags());
@@ -144,7 +144,7 @@ public abstract class BaseServiceTests : IAsyncLifetime
 
         return returnTags;
     }
-    
+
     private static IEnumerable<Company> GetTestCompanies() =>
         [
             new Company
@@ -158,7 +158,7 @@ public abstract class BaseServiceTests : IAsyncLifetime
                 Website = "https://example.com"
             }
         ];
-    
+
     private async Task<IEnumerable<Project>> GetTestProjects()
     {
         var tags = (await GetTestTags()).ToList();
@@ -198,7 +198,7 @@ public abstract class BaseServiceTests : IAsyncLifetime
             })
         ];
     }
-    
+
     private IEnumerable<ProjectImage> GetTestProjectImages(ProjectId projectId = default)
     {
         projectId = projectId == default ? Project1Id : projectId;
@@ -221,7 +221,7 @@ public abstract class BaseServiceTests : IAsyncLifetime
             testMobile2
         ];
     }
-    
+
     protected async Task<Project> SaveProject(Project project)
     {
         await Context.Project.AddAsync(project);

@@ -6,14 +6,25 @@
     :stacked="section.key === 'gallery'"
   >
     <div v-if="section.key === 'overview'" class="flex flex-col gap-8">
-      <div class="rich-text max-w-170 text-[17px] leading-[1.7]" data-testid="project-description" v-html="project.description" />
+      <div
+        class="rich-text max-w-170 text-[17px] leading-[1.7]"
+        data-testid="project-description"
+        v-html="project.description"
+      />
       <ProjectStats :stats="project.stats" />
     </div>
-    <div v-else-if="section.key === 'decisions'" class="max-w-170 rounded-card bg-surface2 px-6 py-5.5 text-[17px] leading-[1.7] text-text">
+    <div
+      v-else-if="section.key === 'decisions'"
+      class="rounded-card bg-surface2 text-text max-w-170 px-6 py-5.5 text-[17px] leading-[1.7]"
+    >
       {{ project.keyDecision }}
     </div>
-    <p v-else-if="section.key === 'problem'" class="m-0 max-w-170 text-[17px] leading-[1.7] text-muted">{{ project.problemStatement }}</p>
-    <p v-else-if="section.key === 'outcome'" class="m-0 max-w-170 text-[17px] leading-[1.7] text-muted">{{ project.outcome }}</p>
+    <p v-else-if="section.key === 'problem'" class="text-muted m-0 max-w-170 text-[17px] leading-[1.7]">
+      {{ project.problemStatement }}
+    </p>
+    <p v-else-if="section.key === 'outcome'" class="text-muted m-0 max-w-170 text-[17px] leading-[1.7]">
+      {{ project.outcome }}
+    </p>
     <ProjectTags v-else-if="section.key === 'stack'" :tags="project.tags" />
     <ProjectGallery
       v-else-if="section.key === 'gallery'"

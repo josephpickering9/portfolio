@@ -1,0 +1,7 @@
+.nuxt
+.output
+api
+coverage
+node_modules
+playwright-report
+test-results

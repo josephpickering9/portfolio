@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center rounded-full border border-line p-0.5" role="group" aria-label="Theme">
+  <div class="border-line flex items-center rounded-full border p-0.5" role="group" aria-label="Theme">
     <button
       v-for="theme in THEMES"
       :key="theme"
@@ -13,9 +13,12 @@
     >
       <span
         class="block size-4.5 overflow-hidden rounded-full"
-        :class="theme === themeStore.theme ? 'border-2 border-text' : 'border border-line'"
+        :class="theme === themeStore.theme ? 'border-text border-2' : 'border-line border'"
       >
-        <span :data-theme="theme" class="block size-full bg-[linear-gradient(135deg,var(--bg)_50%,var(--accent)_50%)]" />
+        <span
+          :data-theme="theme"
+          class="block size-full bg-[linear-gradient(135deg,var(--bg)_50%,var(--accent)_50%)]"
+        />
       </span>
     </button>
   </div>

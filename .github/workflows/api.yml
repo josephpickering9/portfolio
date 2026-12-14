@@ -41,6 +41,9 @@ jobs:
       - name: Restore
         run: dotnet restore
 
+      - name: Format
+        run: dotnet format Portfolio.sln --verify-no-changes --no-restore
+
       - name: Build
         run: dotnet build --no-restore
 

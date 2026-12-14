@@ -12,7 +12,11 @@ vi.mock('@api', async (importOriginal) => ({ ...(await importOriginal<object>())
 const { useAiSearchStore } = await import('~/store/AiSearchStore')
 
 const project = (id: string): Project => ({ id, slug: id, title: id }) as Project
-const citation = (id: string, inline?: Project): VertexCitation => ({ id, featureType: VertexFeatureType.PROJECT, project: inline })
+const citation = (id: string, inline?: Project): VertexCitation => ({
+  id,
+  featureType: VertexFeatureType.PROJECT,
+  project: inline,
+})
 
 describe('AiSearchStore', () => {
   beforeEach(() => {
@@ -69,7 +73,9 @@ describe('AiSearchStore', () => {
   it('ignores the response of a query that was superseded', async () => {
     const store = useAiSearchStore()
     const first = deferred<ReturnType<typeof ok<VertexQueryResult>>>()
-    api.postVertexQuery.mockReturnValueOnce(first.promise).mockResolvedValueOnce(ok({ answer: 'Second', citations: [] }))
+    api.postVertexQuery
+      .mockReturnValueOnce(first.promise)
+      .mockResolvedValueOnce(ok({ answer: 'Second', citations: [] }))
 
     const firstQuery = store.query('first')
     await store.query('second')

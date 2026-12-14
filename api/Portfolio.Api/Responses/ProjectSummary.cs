@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Portfolio.Api.Models;
 using Portfolio.Api.Types;
 

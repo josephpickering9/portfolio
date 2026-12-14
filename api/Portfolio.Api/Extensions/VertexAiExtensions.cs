@@ -1,4 +1,4 @@
-using Portfolio.Api.Services.VertexAi;
+﻿using Portfolio.Api.Services.VertexAi;
 
 namespace Portfolio.Api.Extensions;
 

@@ -8,7 +8,9 @@ function appendValue(formData: FormData, key: string, value: unknown) {
   } else if (Array.isArray(value)) {
     value.forEach((item, index) => appendValue(formData, `${key}[${index}]`, item))
   } else if (typeof value === 'object') {
-    Object.entries(value).forEach(([childKey, child]) => appendValue(formData, key ? `${key}.${childKey}` : childKey, child))
+    Object.entries(value).forEach(([childKey, child]) =>
+      appendValue(formData, key ? `${key}.${childKey}` : childKey, child),
+    )
   } else {
     formData.append(key, String(value))
   }

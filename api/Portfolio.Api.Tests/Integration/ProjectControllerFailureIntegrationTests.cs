@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using Portfolio.Api.Models;
 using Portfolio.Api.Requests;
 using Portfolio.Api.Tests.Fixtures;

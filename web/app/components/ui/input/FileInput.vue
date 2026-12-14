@@ -4,7 +4,7 @@
       :for="inputId"
       class="flex cursor-pointer items-center justify-center overflow-hidden border border-dashed bg-(image:--preview) bg-cover bg-top bg-no-repeat transition-colors duration-200"
       :class="[
-        round ? 'size-35 rounded-full bg-surface2 bg-center' : 'aspect-(--aspect) w-full rounded-xl bg-bg',
+        round ? 'bg-surface2 size-35 rounded-full bg-center' : 'bg-bg aspect-(--aspect) w-full rounded-xl',
         invalid ? 'border-danger' : dragging ? 'border-accent' : 'border-line',
       ]"
       :style="previewVars"
@@ -12,12 +12,12 @@
       @dragleave="dragging = false"
       @drop.prevent="onDrop"
     >
-      <span v-if="!modelValue" class="flex flex-col items-center gap-1.5 text-[13px] text-muted">
+      <span v-if="!modelValue" class="text-muted flex flex-col items-center gap-1.5 text-[13px]">
         <Icon name="heroicons:arrow-up-tray" size="24" />
         {{ emptyLabel }}
       </span>
     </label>
-    <input :id="inputId" type="file" accept="image/*" class="sr-only" :disabled="disabled" @change="onPick">
+    <input :id="inputId" type="file" accept="image/*" class="sr-only" :disabled="disabled" @change="onPick" />
     <button
       v-if="modelValue"
       type="button"
@@ -28,7 +28,7 @@
     >
       <Icon name="mdi:close" />
     </button>
-    <p v-if="fitWarning" class="m-0 mt-2 flex gap-1.5 text-[13px] leading-normal text-muted" role="status">
+    <p v-if="fitWarning" class="text-muted m-0 mt-2 flex gap-1.5 text-[13px] leading-normal" role="status">
       <Icon name="heroicons:exclamation-triangle" class="mt-0.5 shrink-0" />
       {{ fitWarning }}
     </p>

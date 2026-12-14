@@ -1,7 +1,7 @@
 <template>
   <NuxtLink
     :to="`/projects/${project.slug}`"
-    class="flex flex-col gap-4 text-text transition-transform duration-350 ease-lift hover:-translate-y-1.5 hover:text-text"
+    class="text-text ease-lift hover:text-text flex flex-col gap-4 transition-transform duration-350 hover:-translate-y-1.5"
     data-testid="project-card"
   >
     <MockupBrowser size="sm">
@@ -22,8 +22,8 @@
     </MockupBrowser>
     <div class="flex flex-col gap-2">
       <h3 class="m-0 text-[21px] font-semibold tracking-[-0.01em]">{{ project.title }}</h3>
-      <p class="m-0 text-[15px] leading-[1.55] text-muted">{{ project.shortDescription }}</p>
-      <span class="font-mono text-xs text-muted">{{ getTagSummary(project) }}</span>
+      <p class="text-muted m-0 text-[15px] leading-[1.55]">{{ project.shortDescription }}</p>
+      <span class="text-muted font-mono text-xs">{{ getTagSummary(project) }}</span>
     </div>
   </NuxtLink>
 </template>

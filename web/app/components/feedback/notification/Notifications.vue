@@ -8,7 +8,11 @@
     leave-to-class="opacity-0"
     aria-live="polite"
   >
-    <Toast v-for="notification in notificationStore.notifications" :key="notification.id" :notification="notification" />
+    <Toast
+      v-for="notification in notificationStore.notifications"
+      :key="notification.id"
+      :notification="notification"
+    />
   </TransitionGroup>
 </template>
 

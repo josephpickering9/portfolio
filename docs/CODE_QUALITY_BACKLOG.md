@@ -404,3 +404,20 @@ Reviewed the repo and the live site as an outside reviewer would. Branch `chore/
 - `NUXT_PUBLIC_BASE` can be removed from the `NUXT_ENV` secret.
 - Auth-gated CRUD E2E still needs a test login.
 
+
+---
+
+## Pulse rules alignment (2026-12-14)
+
+Re-checked the repo against the Pulse standing rules. Already satisfied: strict TS with no `any`/`!`, single store async pattern, thin pages, comments explain why only, no TODOs, no `waitForTimeout`, `data-testid` selectors, real-Postgres tests, ADRs, README.
+
+### Changed
+- Prettier `printWidth` 125 → 120; `yarn format:check` added to the Web workflow and `prettier --write` to lint-staged (all 96 drifting files reformatted; `vue/html-self-closing` aligned with Prettier).
+- `dotnet format --verify-no-changes` added to the API workflow; `.editorconfig` moved from `Portfolio.Api/` to `api/` so the test project follows it (UTF-8 BOM, using order).
+- Playwright split into `desktop` and `mobile` projects; the mobile-menu spec is tagged `@mobile`.
+- Pull request template with the checklist.
+- Naming, parameter-limit and `exactOptionalPropertyTypes` decisions recorded in both CLAUDE.md files.
+
+### Decided not to do
+- **`exactOptionalPropertyTypes: true`** — 74 type errors, many in generated code. See `web/CLAUDE.md`.
+- **`formatPrice`/`formatNumber`, `@visual` suite, FsCheck/fast-check, mutation testing** — Pulse-specific (no prices; no baseline screenshots to maintain). Revisit if the site gains them.

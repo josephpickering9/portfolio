@@ -4,7 +4,7 @@
       v-for="prompt in prompts"
       :key="prompt.text"
       type="button"
-      class="flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.25 text-left text-sm text-text transition-colors duration-200 hover:border-accent"
+      class="border-line bg-surface text-text hover:border-accent flex items-center gap-2 rounded-full border px-3.5 py-2.25 text-left text-sm transition-colors duration-200"
       data-testid="suggested-prompt"
       @click="emit('select', prompt.text)"
     >
@@ -13,7 +13,7 @@
     </button>
     <button
       type="button"
-      class="flex items-center gap-1.5 rounded-full border border-dashed border-line px-3.5 py-2.25 text-sm text-muted hover:text-text"
+      class="border-line text-muted hover:text-text flex items-center gap-1.5 rounded-full border border-dashed px-3.5 py-2.25 text-sm"
       aria-label="More prompts"
       @click="emit('shuffle')"
     >

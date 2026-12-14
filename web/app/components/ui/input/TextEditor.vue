@@ -1,11 +1,11 @@
 <template>
-  <div class="overflow-hidden rounded-xl border bg-bg" :class="invalid ? 'border-danger' : 'border-line'">
-    <div v-if="editor" class="flex flex-wrap gap-0.5 border-b border-line p-1.5" role="toolbar" aria-label="Formatting">
+  <div class="bg-bg overflow-hidden rounded-xl border" :class="invalid ? 'border-danger' : 'border-line'">
+    <div v-if="editor" class="border-line flex flex-wrap gap-0.5 border-b p-1.5" role="toolbar" aria-label="Formatting">
       <button
         v-for="action in actions"
         :key="action.label"
         type="button"
-        class="flex size-9 items-center justify-center rounded-lg text-lg hover:bg-surface2"
+        class="hover:bg-surface2 flex size-9 items-center justify-center rounded-lg text-lg"
         :class="action.active?.() ? 'bg-surface2 text-accent' : 'text-text'"
         :title="action.label"
         :aria-label="action.label"
@@ -16,19 +16,28 @@
         <Icon :name="action.icon" />
       </button>
     </div>
-    <form v-if="linkOpen" class="flex items-center gap-2 border-b border-line p-2" @submit.prevent="applyLink">
+    <form v-if="linkOpen" class="border-line flex items-center gap-2 border-b p-2" @submit.prevent="applyLink">
       <input
         ref="linkInput"
         v-model="linkUrl"
         type="url"
         placeholder="https://"
         aria-label="Link URL"
-        class="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-accent"
-      >
-      <button type="submit" class="rounded-full bg-accent px-3.5 py-2 text-sm font-medium text-accent-ink">Apply</button>
-      <button type="button" class="rounded-full border border-line px-3.5 py-2 text-sm" @click="linkOpen = false">Cancel</button>
+        class="border-line bg-surface text-text focus:border-accent min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none"
+      />
+      <button type="submit" class="bg-accent text-accent-ink rounded-full px-3.5 py-2 text-sm font-medium">
+        Apply
+      </button>
+      <button type="button" class="border-line rounded-full border px-3.5 py-2 text-sm" @click="linkOpen = false">
+        Cancel
+      </button>
     </form>
-    <EditorContent :id="id" :editor="editor" class="rich-text-editor min-h-(--editor-min-height)" :style="{ '--editor-min-height': `${minHeight}px` }" />
+    <EditorContent
+      :id="id"
+      :editor="editor"
+      class="rich-text-editor min-h-(--editor-min-height)"
+      :style="{ '--editor-min-height': `${minHeight}px` }"
+    />
   </div>
 </template>
 
@@ -79,8 +88,18 @@ function applyLink() {
 }
 
 const actions = [
-  { label: 'Bold', icon: 'mdi:format-bold', run: () => chain()?.toggleBold().run(), active: () => editor.value?.isActive('bold') },
-  { label: 'Italic', icon: 'mdi:format-italic', run: () => chain()?.toggleItalic().run(), active: () => editor.value?.isActive('italic') },
+  {
+    label: 'Bold',
+    icon: 'mdi:format-bold',
+    run: () => chain()?.toggleBold().run(),
+    active: () => editor.value?.isActive('bold'),
+  },
+  {
+    label: 'Italic',
+    icon: 'mdi:format-italic',
+    run: () => chain()?.toggleItalic().run(),
+    active: () => editor.value?.isActive('italic'),
+  },
   {
     label: 'Bullet list',
     icon: 'mdi:format-list-bulleted',
@@ -101,7 +120,10 @@ onMounted(() => {
   editor.value = new Editor({
     content: props.modelValue,
     editable: !props.disabled,
-    extensions: [StarterKit.configure({ link: { openOnClick: false } }), Placeholder.configure({ placeholder: props.placeholder })],
+    extensions: [
+      StarterKit.configure({ link: { openOnClick: false } }),
+      Placeholder.configure({ placeholder: props.placeholder }),
+    ],
     onUpdate: ({ editor: instance }) => emit('update:modelValue', instance.getHTML()),
   })
 })
@@ -111,7 +133,8 @@ onBeforeUnmount(() => editor.value?.destroy())
 watch(
   () => props.modelValue,
   (value) => {
-    if (editor.value && !editor.value.isFocused && value !== editor.value.getHTML()) editor.value.commands.setContent(value)
+    if (editor.value && !editor.value.isFocused && value !== editor.value.getHTML())
+      editor.value.commands.setContent(value)
   },
 )
 

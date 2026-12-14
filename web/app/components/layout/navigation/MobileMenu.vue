@@ -1,10 +1,15 @@
 <template>
-  <nav id="mobile-menu" data-testid="mobile-menu" class="flex flex-col border-t border-line px-7 pt-2 pb-6 min-[860px]:hidden" aria-label="Main">
+  <nav
+    id="mobile-menu"
+    data-testid="mobile-menu"
+    class="border-line flex flex-col border-t px-7 pt-2 pb-6 min-[860px]:hidden"
+    aria-label="Main"
+  >
     <NuxtLink
       v-for="item in navItems"
       :key="item.to"
       :to="item.to"
-      class="border-b border-line py-3 font-display text-[30px]"
+      class="border-line font-display border-b py-3 text-[30px]"
       :class="isActive(item.to) ? 'text-accent' : 'text-text'"
       :aria-current="isActive(item.to) ? 'page' : undefined"
     >
@@ -16,8 +21,8 @@
     </div>
     <ClientOnly>
       <div v-if="isAuthenticated" class="flex flex-wrap gap-2 pt-5">
-        <NuxtLink to="/projects/new" class="rounded-full border border-line px-4 py-2.25 text-sm">New project</NuxtLink>
-        <button type="button" class="rounded-full border border-line px-4 py-2.25 text-sm text-danger" @click="logout">
+        <NuxtLink to="/projects/new" class="border-line rounded-full border px-4 py-2.25 text-sm">New project</NuxtLink>
+        <button type="button" class="border-line text-danger rounded-full border px-4 py-2.25 text-sm" @click="logout">
           Log out
         </button>
       </div>

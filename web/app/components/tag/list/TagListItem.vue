@@ -3,7 +3,7 @@
     <component
       :is="preview ? 'div' : NuxtLink"
       :to="preview ? undefined : { path: '/projects', query: { q: tag.title } }"
-      class="flex h-full items-center gap-3 rounded-xl border bg-surface p-4 text-text transition-[border-color,box-shadow] duration-200"
+      class="bg-surface text-text flex h-full items-center gap-3 rounded-xl border p-4 transition-[border-color,box-shadow] duration-200"
       data-testid="tag-tile"
       :class="[
         highlighted ? 'border-accent shadow-[0_16px_40px_-20px_var(--glow)]' : 'border-line',
@@ -13,14 +13,14 @@
       <Icon :name="icon" size="22" class="shrink-0" />
       <span class="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <span class="font-medium break-words">{{ tag.title || 'Technology' }}</span>
-        <span class="ml-auto font-mono text-xs whitespace-nowrap text-muted">{{ formatCount(count, 'project') }}</span>
+        <span class="text-muted ml-auto font-mono text-xs whitespace-nowrap">{{ formatCount(count, 'project') }}</span>
       </span>
     </component>
     <ClientOnly>
       <NuxtLink
         v-if="isAuthenticated && !preview"
         :to="`/technologies/${tag.id}/update`"
-        class="absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-full border border-line bg-surface2 text-muted opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+        class="border-line bg-surface2 text-muted absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-full border opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
         :aria-label="`Edit ${tag.title}`"
       >
         <Icon name="heroicons:pencil" size="14" />

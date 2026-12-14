@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Portfolio.Api.Types;
@@ -19,7 +19,7 @@ public sealed class Tag
 
     [Required] public string Slug { get; set; } = Guid.NewGuid().ToString();
 
-    [Required] [JsonIgnore] public List<Project> Projects { get; set; } = [];
+    [Required][JsonIgnore] public List<Project> Projects { get; set; } = [];
 }
 
 public enum TagType

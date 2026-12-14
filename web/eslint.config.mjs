@@ -6,22 +6,13 @@ import stylistic from '@stylistic/eslint-plugin'
 export default withNuxt()
   // Add ignores
   .append({
-    ignores: [
-      '.github/*',
-      '.husky/*',
-      '.nuxt/*',
-      '.output/*',
-      'api/*',
-      'dist/*',
-      'node_modules/*',
-      'static/*'
-    ]
+    ignores: ['.github/*', '.husky/*', '.nuxt/*', '.output/*', 'api/*', 'dist/*', 'node_modules/*', 'static/*'],
   })
   // Add plugins and rules
   .append({
     plugins: {
       'unused-imports': unusedImports,
-      '@stylistic': stylistic
+      '@stylistic': stylistic,
     },
     rules: {
       // TypeScript specific rules
@@ -41,7 +32,7 @@ export default withNuxt()
         {
           registeredComponentsOnly: false,
           ignores: [],
-        }
+        },
       ],
       'vue/order-in-components': [
         'error',
@@ -93,6 +84,7 @@ export default withNuxt()
         },
       ],
       'vue/padding-line-between-blocks': ['error', 'always'],
+      'vue/html-self-closing': ['warn', { html: { void: 'always', normal: 'always', component: 'always' } }],
 
       // General rules
       'no-this-alias': 'off',
@@ -116,5 +108,5 @@ export default withNuxt()
         // No blank line between import and another import (redundant but explicit)
         { blankLine: 'never', prev: 'import', next: 'import' },
       ],
-    }
+    },
   })

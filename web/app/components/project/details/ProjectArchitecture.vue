@@ -2,26 +2,30 @@
   <div class="flex flex-col gap-4">
     <ol class="m-0 flex list-none flex-nowrap items-stretch gap-2.5 overflow-x-auto p-0 pb-1" aria-label="Request flow">
       <template v-for="(node, index) in NODES" :key="node.title">
-        <li v-if="index > 0" class="self-center font-mono text-accent" aria-hidden="true">→</li>
+        <li v-if="index > 0" class="text-accent self-center font-mono" aria-hidden="true">→</li>
         <li
-          class="flex flex-[1_0_140px] flex-col gap-1.5 rounded-xl border bg-surface p-4"
+          class="bg-surface flex flex-[1_0_140px] flex-col gap-1.5 rounded-xl border p-4"
           :class="node.primary ? 'border-accent' : 'border-line'"
         >
           <span class="flex items-center gap-2 font-semibold">
             <Icon v-if="node.icon" :name="node.icon" />
             {{ node.title }}
           </span>
-          <span class="text-[13px] text-muted">{{ node.caption }}</span>
+          <span class="text-muted text-[13px]">{{ node.caption }}</span>
         </li>
       </template>
     </ol>
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-2.5">
-      <div v-for="note in ANNOTATIONS" :key="note.title" class="flex flex-col gap-1.5 rounded-xl border border-dashed border-line p-4">
+      <div
+        v-for="note in ANNOTATIONS"
+        :key="note.title"
+        class="border-line flex flex-col gap-1.5 rounded-xl border border-dashed p-4"
+      >
         <span class="flex items-center gap-2 font-semibold">
           <Icon :name="note.icon" />
           {{ note.title }}
         </span>
-        <span class="text-[13px] leading-normal text-muted">{{ note.body }}</span>
+        <span class="text-muted text-[13px] leading-normal">{{ note.body }}</span>
       </div>
     </div>
   </div>

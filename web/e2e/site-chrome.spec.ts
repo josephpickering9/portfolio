@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { gotoHydrated } from './support/navigation'
 
-const MOBILE_VIEWPORT = { width: 390, height: 844 }
-
 test.describe('Site chrome', () => {
   test('switches theme and keeps it after a reload', async ({ page }) => {
     await gotoHydrated(page, '/')
@@ -17,8 +15,7 @@ test.describe('Site chrome', () => {
     await expect(html).toHaveAttribute('data-theme', 'ember')
   })
 
-  test('opens the mobile menu, navigates and closes it', async ({ page }) => {
-    await page.setViewportSize(MOBILE_VIEWPORT)
+  test('opens the mobile menu, navigates and closes it @mobile', async ({ page }) => {
     await gotoHydrated(page, '/')
 
     await page.getByTestId('mobile-menu-toggle').click()

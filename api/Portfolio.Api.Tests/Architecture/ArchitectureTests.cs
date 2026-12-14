@@ -1,7 +1,7 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using NetArchTest.Rules;
-using ArchTypes = NetArchTest.Rules.Types;
 using Xunit;
+using ArchTypes = NetArchTest.Rules.Types;
 
 namespace Portfolio.Api.Tests.Architecture;
 

@@ -1,6 +1,13 @@
 import { ref } from 'vue'
 import { describe, expect, it } from 'vitest'
-import { ApiRequestError, asyncForm, isAwaitingData, tryCatchFinally, tryCatchFinallyIfLatest, unwrap } from '~/utils/async-helper'
+import {
+  ApiRequestError,
+  asyncForm,
+  isAwaitingData,
+  tryCatchFinally,
+  tryCatchFinallyIfLatest,
+  unwrap,
+} from '~/utils/async-helper'
 import { ERROR_MESSAGES, ErrorCodes, GENERIC_ERROR_MESSAGE } from '~/types/errors'
 
 describe('asyncForm', () => {
@@ -107,7 +114,11 @@ describe('tryCatchFinallyIfLatest', () => {
   it('commits the result when the request is still the latest', async () => {
     const form = ref(asyncForm<string>())
 
-    const result = await tryCatchFinallyIfLatest(form, () => true, async () => 'fresh')
+    const result = await tryCatchFinallyIfLatest(
+      form,
+      () => true,
+      async () => 'fresh',
+    )
 
     expect(result).toBe('fresh')
     expect(form.value).toMatchObject({ data: 'fresh', loading: false, error: undefined })
@@ -117,7 +128,11 @@ describe('tryCatchFinallyIfLatest', () => {
     const form = ref({ ...asyncForm<string>(), data: 'previous' })
     let resolve: (value: string) => void = () => {}
 
-    const pending = tryCatchFinallyIfLatest(form, () => true, () => new Promise<string>((r) => (resolve = r)))
+    const pending = tryCatchFinallyIfLatest(
+      form,
+      () => true,
+      () => new Promise<string>((r) => (resolve = r)),
+    )
 
     expect(form.value).toMatchObject({ data: 'previous', loading: true })
     resolve('next')
@@ -128,7 +143,11 @@ describe('tryCatchFinallyIfLatest', () => {
   it('discards the result and leaves the form untouched when a newer request has started', async () => {
     const form = ref({ ...asyncForm<string>(), data: 'previous' })
 
-    const result = await tryCatchFinallyIfLatest(form, () => false, async () => 'stale')
+    const result = await tryCatchFinallyIfLatest(
+      form,
+      () => false,
+      async () => 'stale',
+    )
 
     expect(result).toBeUndefined()
     expect(form.value).toMatchObject({ data: 'previous', loading: true })
@@ -137,9 +156,13 @@ describe('tryCatchFinallyIfLatest', () => {
   it('records the error code of a failed latest request', async () => {
     const form = ref(asyncForm<string>())
 
-    await tryCatchFinallyIfLatest(form, () => true, async () => {
-      throw new ApiRequestError({ error: ErrorCodes.ProjectNotFound }, 404)
-    })
+    await tryCatchFinallyIfLatest(
+      form,
+      () => true,
+      async () => {
+        throw new ApiRequestError({ error: ErrorCodes.ProjectNotFound }, 404)
+      },
+    )
 
     expect(form.value).toMatchObject({ errorCode: ErrorCodes.ProjectNotFound, loading: false })
   })

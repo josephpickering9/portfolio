@@ -14,7 +14,10 @@ const CITED_PROJECT = {
   stats: [],
   tags: [],
 }
-const ANSWER = { answer: 'Joe has built **several** Vue apps.', citations: [{ id: CITED_PROJECT.id, featureType: 'Project', project: CITED_PROJECT }] }
+const ANSWER = {
+  answer: 'Joe has built **several** Vue apps.',
+  citations: [{ id: CITED_PROJECT.id, featureType: 'Project', project: CITED_PROJECT }],
+}
 
 async function mockQuery(page: Page, responses: Array<{ status: number; json: unknown }>) {
   const queue = [...responses]

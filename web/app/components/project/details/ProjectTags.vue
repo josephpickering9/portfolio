@@ -1,11 +1,13 @@
 <template>
-  <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-6 gap-y-0.5 p-0 text-[15px]">
-    <li v-for="row in rows" :key="row.id" class="flex justify-between gap-3 border-b border-line py-3">
+  <ul
+    class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-6 gap-y-0.5 p-0 text-[15px]"
+  >
+    <li v-for="row in rows" :key="row.id" class="border-line flex justify-between gap-3 border-b py-3">
       <span class="flex items-center gap-2">
         <Icon :name="row.icon" />
         {{ row.title }}
       </span>
-      <span class="pt-0.5 font-mono text-xs tracking-[0.05em] text-muted uppercase">{{ row.typeLabel }}</span>
+      <span class="text-muted pt-0.5 font-mono text-xs tracking-[0.05em] uppercase">{{ row.typeLabel }}</span>
     </li>
   </ul>
 </template>

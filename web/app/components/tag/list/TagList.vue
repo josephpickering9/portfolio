@@ -11,7 +11,7 @@
       </ClientOnly>
     </div>
 
-    <div class="flex flex-col gap-4 border-t border-line pt-6">
+    <div class="border-line flex flex-col gap-4 border-t pt-6">
       <SearchField v-model="search" placeholder="Search technologies" @enter="openOnlyMatch" />
       <TagTypeFilterList v-model="type" :available="availableTypes" />
     </div>
@@ -28,13 +28,17 @@
       aria-hidden="true"
       data-testid="skeleton"
     >
-      <div v-for="n in SKELETON_COUNT" :key="n" class="skeleton-pulse h-14.5 rounded-xl border border-line bg-surface" />
+      <div
+        v-for="n in SKELETON_COUNT"
+        :key="n"
+        class="skeleton-pulse border-line bg-surface h-14.5 rounded-xl border"
+      />
     </div>
 
     <EmptyResults v-else-if="groups.length === 0" message="No technologies match." @clear="clearFilters" />
 
     <section v-for="group in groups" v-else :key="group.value" class="flex flex-col gap-4" data-testid="tag-group">
-      <h2 class="m-0 flex items-center gap-2.5 font-display text-[32px] font-normal">
+      <h2 class="font-display m-0 flex items-center gap-2.5 text-[32px] font-normal">
         <Icon :name="group.icon" size="22" class="text-accent" />
         {{ group.label }}
       </h2>

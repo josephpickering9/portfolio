@@ -1,6 +1,6 @@
-using TinifyAPI;
-using Portfolio.Api.Extensions;
+﻿using Portfolio.Api.Extensions;
 using Portfolio.Api.Types;
+using TinifyAPI;
 
 namespace Portfolio.Api.Services.Image;
 

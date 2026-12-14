@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="flex size-11 shrink-0 items-center justify-center rounded-field border border-line text-lg text-muted hover:border-danger hover:text-danger"
+    class="rounded-field border-line text-muted hover:border-danger hover:text-danger flex size-11 shrink-0 items-center justify-center border text-lg"
     :aria-label="label"
     @click="emit('click')"
   >

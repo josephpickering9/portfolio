@@ -1,15 +1,15 @@
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Portfolio.Api.Requests;
+using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
 using Portfolio.Api.Repositories;
+using Portfolio.Api.Requests;
 using Portfolio.Api.Services;
 using Portfolio.Api.Services.Image;
-using Portfolio.Api.Types;
-using Portfolio.Api.Extensions;
 using Portfolio.Api.Tests;
+using Portfolio.Api.Types;
 using Xunit;
 
 namespace Portfolio.Api.Tests.Unit.Services;
@@ -27,7 +27,7 @@ public class CompanyServiceTests : BaseServiceTests
         var mockImageService = new Mock<IImageService>();
         _companyService = new CompanyService(new CompanyRepository(Context, new MemoryCache(new MemoryCacheOptions()), new CacheInvalidator()), _mockFileService.Object, mockImageService.Object, NullLogger<CompanyService>.Instance);
     }
-    
+
     [Fact]
     public async Task GetCompaniesAsync_NoSearch_ReturnsAllCompanies()
     {

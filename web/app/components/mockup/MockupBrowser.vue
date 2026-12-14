@@ -1,8 +1,8 @@
 <template>
-  <div class="overflow-hidden border border-line bg-surface" :class="sizeClasses.frame">
-    <div class="flex items-center border-b border-line" :class="sizeClasses.bar">
-      <span v-for="dot in 3" :key="dot" class="shrink-0 rounded-full bg-line" :class="sizeClasses.dot" />
-      <span v-if="host" class="ml-2.5 truncate font-mono text-xs text-muted">{{ host }}</span>
+  <div class="border-line bg-surface overflow-hidden border" :class="sizeClasses.frame">
+    <div class="border-line flex items-center border-b" :class="sizeClasses.bar">
+      <span v-for="dot in 3" :key="dot" class="bg-line shrink-0 rounded-full" :class="sizeClasses.dot" />
+      <span v-if="host" class="text-muted ml-2.5 truncate font-mono text-xs">{{ host }}</span>
     </div>
     <div class="bg-surface2">
       <slot />

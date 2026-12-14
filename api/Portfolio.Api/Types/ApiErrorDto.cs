@@ -1,3 +1,3 @@
-namespace Portfolio.Api.Types;
+﻿namespace Portfolio.Api.Types;
 
 public sealed record ApiErrorDto(string Error);

@@ -8,9 +8,13 @@
     @save="save"
     @delete="remove"
   >
-    <div v-if="tagStore.tagLoading" class="skeleton-pulse h-90 rounded-panel border border-line bg-surface" aria-hidden="true" />
+    <div
+      v-if="tagStore.tagLoading"
+      class="skeleton-pulse rounded-panel border-line bg-surface h-90 border"
+      aria-hidden="true"
+    />
     <div v-else class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-start gap-5">
-      <section class="flex flex-col gap-5.5 rounded-panel border border-line bg-surface p-6.5">
+      <section class="rounded-panel border-line bg-surface flex flex-col gap-5.5 border p-6.5">
         <FormGroup label="Title" required :errors="v$.form.title.$errors">
           <TextInput v-model="form.title" placeholder="e.g. Vue.js" :disabled="loading" />
         </FormGroup>
@@ -27,13 +31,19 @@
           </div>
         </FormGroup>
         <FormGroup label="Icon" helper="Any Iconify name. Prefer simple-icons for brand logos.">
-          <TextInput v-model="form.icon" :icon="previewIcon" placeholder="simple-icons:vuedotjs" mono :disabled="loading" />
+          <TextInput
+            v-model="form.icon"
+            :icon="previewIcon"
+            placeholder="simple-icons:vuedotjs"
+            mono
+            :disabled="loading"
+          />
         </FormGroup>
       </section>
       <aside class="sticky top-24 flex flex-col gap-3.5">
-        <span class="eyebrow tracking-[0.05em] text-muted">Live preview</span>
+        <span class="eyebrow text-muted tracking-[0.05em]">Live preview</span>
         <TagListItem :tag="previewTag" :count="usage" preview highlighted />
-        <span class="text-[13px] leading-[1.55] text-muted">
+        <span class="text-muted text-[13px] leading-[1.55]">
           Shown under {{ getTagTypeLabel(form.type) }} on the Technologies page and in project stacks.
         </span>
       </aside>
@@ -96,7 +106,12 @@ const v$ = useVuelidate(RULES, { form })
 const loading = computed(() => Boolean(tagStore.tagSaving || tagStore.tagLoading))
 const copy = computed(() => getEntityFormCopy(ENTITY_NAME, Boolean(props.id), form.value.title))
 const previewIcon = computed(() => getTagIcon(form.value))
-const previewTag = computed(() => ({ id: props.id ?? PREVIEW_ID, title: form.value.title, type: form.value.type, icon: form.value.icon }))
+const previewTag = computed(() => ({
+  id: props.id ?? PREVIEW_ID,
+  title: form.value.title,
+  type: form.value.type,
+  icon: form.value.icon,
+}))
 const usage = computed(() => countProjectsUsingTag(projectStore.projects, props.id))
 
 async function save() {

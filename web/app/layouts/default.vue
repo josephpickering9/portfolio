@@ -1,8 +1,8 @@
 <template>
-  <div class="flex min-h-dvh flex-col bg-bg text-text">
+  <div class="bg-bg text-text flex min-h-dvh flex-col">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-medium focus:text-accent-ink"
+      class="focus:bg-accent focus:text-accent-ink sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:px-4 focus:py-2 focus:font-medium"
     >
       Skip to content
     </a>

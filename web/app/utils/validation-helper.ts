@@ -13,7 +13,9 @@ export function isHttpUrl(value?: string | null): boolean {
   }
 }
 
-export function validateRepositories(repositories: CreateProjectRepository[]): Record<number, { title?: string; url?: string }> {
+export function validateRepositories(
+  repositories: CreateProjectRepository[],
+): Record<number, { title?: string; url?: string }> {
   const errors: Record<number, { title?: string; url?: string }> = {}
   repositories.forEach((repository, index) => {
     const rowErrors: { title?: string; url?: string } = {}

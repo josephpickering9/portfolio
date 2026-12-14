@@ -53,7 +53,9 @@ export const useCompanyStore = defineStore('companyStore', {
       if (this.companySaveForm.loading) return undefined
 
       const updated = await tryCatchFinally(ref(this.companySaveForm), async () =>
-        unwrap(await putCompanyById({ path: { id }, body: { createCompany: company }, bodySerializer: serializeToFormData })),
+        unwrap(
+          await putCompanyById({ path: { id }, body: { createCompany: company }, bodySerializer: serializeToFormData }),
+        ),
       )
       if (updated && this.companiesForm.data) {
         this.companiesForm.data = this.companiesForm.data.map((item) => (item.id === id ? updated : item))

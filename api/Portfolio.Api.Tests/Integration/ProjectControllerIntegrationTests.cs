@@ -1,12 +1,12 @@
-using System.Net;
+﻿using System.Net;
 using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json;
+using Portfolio.Api.Models;
 using Portfolio.Api.Requests;
 using Portfolio.Api.Responses;
-using Portfolio.Api.Models;
 using Portfolio.Api.Services;
 using Portfolio.Api.Tests.Fixtures;
 using Portfolio.Api.Types;

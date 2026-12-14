@@ -7,7 +7,7 @@
       </ClientOnly>
     </div>
 
-    <div class="flex flex-col gap-4 border-t border-line pt-6">
+    <div class="border-line flex flex-col gap-4 border-t pt-6">
       <div class="flex flex-wrap items-center gap-3">
         <SearchField v-model="search" placeholder="Search projects" class="flex-[1_1_280px]" />
         <ViewToggle v-model="viewMode" />
@@ -19,7 +19,10 @@
 
     <LoadError v-if="projectStore.projectsError && !projectStore.projectsLoading" @retry="projectStore.getProjects()" />
 
-    <div v-else-if="projectStore.projectsPending" class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-8">
+    <div
+      v-else-if="projectStore.projectsPending"
+      class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-8"
+    >
       <Skeleton v-for="n in SKELETON_COUNT" :key="n" :type="LoadingType.CARD" />
     </div>
 
@@ -33,8 +36,13 @@
       <ProjectListItem v-for="project in filteredProjects" :key="project.id" :project="project" />
     </div>
 
-    <div v-else class="flex flex-col border-t border-line" data-testid="project-list">
-      <ProjectListRow v-for="(project, index) in filteredProjects" :key="project.id" :project="project" :index="index" />
+    <div v-else class="border-line flex flex-col border-t" data-testid="project-list">
+      <ProjectListRow
+        v-for="(project, index) in filteredProjects"
+        :key="project.id"
+        :project="project"
+        :index="index"
+      />
     </div>
   </div>
 </template>

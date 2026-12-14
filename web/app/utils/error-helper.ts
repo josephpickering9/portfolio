@@ -1,4 +1,10 @@
-import { ERROR_MESSAGES, GENERIC_ERROR_MESSAGE, isErrorCode, NETWORK_ERROR_MESSAGE, NOT_FOUND_ERROR_CODES } from '~/types/errors'
+import {
+  ERROR_MESSAGES,
+  GENERIC_ERROR_MESSAGE,
+  isErrorCode,
+  NETWORK_ERROR_MESSAGE,
+  NOT_FOUND_ERROR_CODES,
+} from '~/types/errors'
 
 const CANCELLED_ERROR_NAME = 'CanceledError'
 

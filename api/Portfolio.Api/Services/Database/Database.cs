@@ -1,7 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
 using Portfolio.Api.Types;
-using Portfolio.Api.Extensions;
 
 namespace Portfolio.Api.Services;
 

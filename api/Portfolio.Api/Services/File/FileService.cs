@@ -1,4 +1,4 @@
-using Portfolio.Api.Extensions;
+﻿using Portfolio.Api.Extensions;
 using Portfolio.Api.Types;
 
 namespace Portfolio.Api.Services;

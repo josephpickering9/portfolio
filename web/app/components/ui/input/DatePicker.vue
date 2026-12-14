@@ -7,7 +7,7 @@
     :aria-invalid="invalid"
     :class="fieldClass"
     @input="emit('update:modelValue', ($event.target as HTMLInputElement).value || undefined)"
-  >
+  />
 </template>
 
 <script setup lang="ts">

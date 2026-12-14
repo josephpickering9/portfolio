@@ -3,7 +3,9 @@
     <div class="flex flex-wrap items-end justify-between gap-5">
       <div class="flex min-w-0 flex-col gap-2.5">
         <span class="eyebrow text-accent">{{ copy.eyebrow }}</span>
-        <h1 class="m-0 font-display text-[clamp(40px,5vw,60px)] leading-none font-normal tracking-[-0.02em]">{{ copy.title }}</h1>
+        <h1 class="font-display m-0 text-[clamp(40px,5vw,60px)] leading-none font-normal tracking-[-0.02em]">
+          {{ copy.title }}
+        </h1>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
         <FormButton
@@ -15,7 +17,13 @@
           data-testid="form-delete"
           @click="confirmOpen = true"
         />
-        <FormButton :label="copy.saveLabel" :loading="saving" :disabled="loading" data-testid="form-save" @click="emit('save')" />
+        <FormButton
+          :label="copy.saveLabel"
+          :loading="saving"
+          :disabled="loading"
+          data-testid="form-save"
+          @click="emit('save')"
+        />
       </div>
     </div>
 

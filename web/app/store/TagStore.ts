@@ -46,7 +46,9 @@ export const useTagStore = defineStore('tagStore', {
     async updateTag(id: string, tag: CreateTag): Promise<Tag | undefined> {
       if (this.tagSaveForm.loading) return undefined
 
-      return await tryCatchFinally(ref(this.tagSaveForm), async () => unwrap(await putTagById({ path: { id }, body: tag })))
+      return await tryCatchFinally(ref(this.tagSaveForm), async () =>
+        unwrap(await putTagById({ path: { id }, body: tag })),
+      )
     },
     async deleteTag(id: string): Promise<void> {
       if (!id || this.tagDeleteForm.loading) return

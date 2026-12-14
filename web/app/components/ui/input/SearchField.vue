@@ -1,16 +1,16 @@
 <template>
-  <label class="flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 focus-within:border-accent">
-    <Icon name="heroicons:magnifying-glass" class="shrink-0 text-muted" />
+  <label class="border-line bg-surface focus-within:border-accent flex items-center gap-2.5 rounded-xl border px-4">
+    <Icon name="heroicons:magnifying-glass" class="text-muted shrink-0" />
     <span class="sr-only">{{ placeholder }}</span>
     <input
       :value="modelValue"
       type="search"
       :placeholder="placeholder"
       data-testid="search-field"
-      class="min-w-0 flex-1 border-0 bg-transparent py-3.25 text-[15px] text-text outline-none"
+      class="text-text min-w-0 flex-1 border-0 bg-transparent py-3.25 text-[15px] outline-none"
       @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       @keydown.enter="emit('enter')"
-    >
+    />
   </label>
 </template>
 

@@ -1,4 +1,4 @@
-using Portfolio.Api.Extensions;
+﻿using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
 using Portfolio.Api.Repositories;
 using Portfolio.Api.Requests;

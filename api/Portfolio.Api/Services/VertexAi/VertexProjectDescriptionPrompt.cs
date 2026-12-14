@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using Portfolio.Api.Models;
 using Portfolio.Api.Requests;

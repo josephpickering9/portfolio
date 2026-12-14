@@ -47,7 +47,13 @@ test.describe('Home page', () => {
     await gotoHydrated(page, '/')
 
     await expect(page.getByTestId('this-site-case-study-link')).toHaveAttribute('href', '/projects/portfolio')
-    await expect(page.getByTestId('this-site-source-link')).toHaveAttribute('href', 'https://github.com/josephpickering9/portfolio')
-    await expect(page.getByTestId('footer-source-link')).toHaveAttribute('href', 'https://github.com/josephpickering9/portfolio')
+    await expect(page.getByTestId('this-site-source-link')).toHaveAttribute(
+      'href',
+      'https://github.com/josephpickering9/portfolio',
+    )
+    await expect(page.getByTestId('footer-source-link')).toHaveAttribute(
+      'href',
+      'https://github.com/josephpickering9/portfolio',
+    )
   })
 })

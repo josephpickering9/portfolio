@@ -1,17 +1,17 @@
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Portfolio.Api.Requests;
+using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
-using ProjectRepository = Portfolio.Api.Repositories.ProjectRepository;
 using Portfolio.Api.Repositories;
+using Portfolio.Api.Requests;
 using Portfolio.Api.Services;
 using Portfolio.Api.Services.Image;
-using Portfolio.Api.Types;
-using Portfolio.Api.Extensions;
 using Portfolio.Api.Tests;
+using Portfolio.Api.Types;
 using Xunit;
+using ProjectRepository = Portfolio.Api.Repositories.ProjectRepository;
 
 namespace Portfolio.Api.Tests.Unit.Services;
 

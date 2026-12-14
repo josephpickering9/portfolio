@@ -72,7 +72,12 @@ describe('pickBySlug', () => {
 describe('filterProjects', () => {
   const projects = [
     project({ slug: 'a', title: 'Pulse', shortDescription: 'Event discovery', tags: [tag('Nuxt')] }),
-    project({ slug: 'b', title: 'Data Extractor', shortDescription: 'Documents', tags: [tag('Kotlin', TagType.BACKEND)] }),
+    project({
+      slug: 'b',
+      title: 'Data Extractor',
+      shortDescription: 'Documents',
+      tags: [tag('Kotlin', TagType.BACKEND)],
+    }),
   ]
 
   it('returns everything with no filters', () => {
@@ -170,13 +175,21 @@ describe('getProjectEyebrow', () => {
   ]
 
   it('names the company and the date range', () => {
-    const eyebrow = getProjectEyebrow(project({ companyId: 'acme', startDate: '2024-01-01', endDate: '2024-03-01' }), companies, false)
+    const eyebrow = getProjectEyebrow(
+      project({ companyId: 'acme', startDate: '2024-01-01', endDate: '2024-03-01' }),
+      companies,
+      false,
+    )
     expect(eyebrow).toBe('Acme / Jan 2024 — Mar 2024 (2 months)')
   })
 
   it('labels personal and company-less work as a personal project', () => {
-    expect(getProjectEyebrow(project({ companyId: 'me', startDate: undefined }), companies, false)).toBe('Personal project')
-    expect(getProjectEyebrow(project({ companyId: undefined, startDate: undefined }), companies, false)).toBe('Personal project')
+    expect(getProjectEyebrow(project({ companyId: 'me', startDate: undefined }), companies, false)).toBe(
+      'Personal project',
+    )
+    expect(getProjectEyebrow(project({ companyId: undefined, startDate: undefined }), companies, false)).toBe(
+      'Personal project',
+    )
   })
 
   it('uses the case-study label for this site', () => {

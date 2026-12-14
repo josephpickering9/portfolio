@@ -1,4 +1,4 @@
 export enum ViewMode {
-    CARD = 'card',
-    TABLE = 'table',
+  CARD = 'card',
+  TABLE = 'table',
 }

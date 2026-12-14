@@ -1,4 +1,4 @@
-namespace Portfolio.Api.Extensions;
+﻿namespace Portfolio.Api.Extensions;
 
 public static class CorsExtensions
 {

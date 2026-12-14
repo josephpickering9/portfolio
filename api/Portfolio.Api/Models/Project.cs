@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Newtonsoft.Json;
 using Portfolio.Api.Types;
@@ -44,13 +44,13 @@ public sealed class Project
 
     [NotMapped] public List<Project> RelatedProjects { get; set; } = [];
 
-    [JsonIgnore] [NotMapped] public ProjectImage? Logo => Images.SingleOrDefault(i => i.Type == ImageType.Logo);
+    [JsonIgnore][NotMapped] public ProjectImage? Logo => Images.SingleOrDefault(i => i.Type == ImageType.Logo);
     [NotMapped] public string? LogoUrl => Logo?.Image;
 
-    [JsonIgnore] [NotMapped] public ProjectImage? Card => Images.SingleOrDefault(i => i.Type == ImageType.Card);
+    [JsonIgnore][NotMapped] public ProjectImage? Card => Images.SingleOrDefault(i => i.Type == ImageType.Card);
     [NotMapped] public string? CardUrl => Card?.Image;
 
-    [JsonIgnore] [NotMapped] public ProjectImage? Banner => Images.SingleOrDefault(i => i.Type == ImageType.Banner);
+    [JsonIgnore][NotMapped] public ProjectImage? Banner => Images.SingleOrDefault(i => i.Type == ImageType.Banner);
     [NotMapped] public string? BannerUrl => Banner?.Image;
 
     [NotMapped] public string? CardImageUrl => CardUrl ?? BannerUrl ?? FirstDesktopImageUrl;

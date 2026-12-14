@@ -1,12 +1,12 @@
-using Microsoft.Extensions.Caching.Memory;
+﻿using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
-using Portfolio.Api.Requests;
+using Portfolio.Api.Extensions;
 using Portfolio.Api.Models;
 using Portfolio.Api.Repositories;
+using Portfolio.Api.Requests;
 using Portfolio.Api.Services;
-using Portfolio.Api.Types;
-using Portfolio.Api.Extensions;
 using Portfolio.Api.Tests;
+using Portfolio.Api.Types;
 using Xunit;
 
 namespace Portfolio.Api.Tests.Unit.Services;

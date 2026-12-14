@@ -1,8 +1,8 @@
 <template>
   <CaseStudySection label="01 / Problem">
     <p class="m-0 max-w-170 text-lg leading-[1.65]">
-      Originally built as a personal tool to search projects by technology, it's now a full portfolio with AI search, company
-      timelines, and a CMS for managing content.
+      Originally built as a personal tool to search projects by technology, it's now a full portfolio with AI search,
+      company timelines, and a CMS for managing content.
     </p>
   </CaseStudySection>
 
@@ -14,22 +14,24 @@
     <div class="flex max-w-170 flex-col gap-5.5">
       <div class="rounded-card bg-surface2 px-6 py-5.5">
         <div class="mb-2 text-lg font-semibold">The API contract is generated, never hand-written</div>
-        <p class="m-0 leading-[1.6] text-muted">
-          API types and the HTTP client are auto-generated from the backend's Swagger spec. A backend change surfaces as TypeScript
-          errors in the stores and components that consume it.
+        <p class="text-muted m-0 leading-[1.6]">
+          API types and the HTTP client are auto-generated from the backend's Swagger spec. A backend change surfaces as
+          TypeScript errors in the stores and components that consume it.
         </p>
       </div>
       <div v-for="decision in DECISIONS" :key="decision.title" class="flex flex-col gap-1.5">
         <span class="font-semibold">{{ decision.title }}</span>
-        <span class="leading-[1.6] text-muted">{{ decision.body }}</span>
+        <span class="text-muted leading-[1.6]">{{ decision.body }}</span>
       </div>
     </div>
   </CaseStudySection>
 
   <CaseStudySection label="04 / Stack">
-    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-6 gap-y-0.5 p-0 text-[15px]">
-      <li v-for="row in STACK" :key="row.layer" class="flex justify-between gap-3 border-b border-line py-3">
-        <span class="pt-0.5 font-mono text-xs tracking-[0.05em] text-muted uppercase">{{ row.layer }}</span>
+    <ul
+      class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-6 gap-y-0.5 p-0 text-[15px]"
+    >
+      <li v-for="row in STACK" :key="row.layer" class="border-line flex justify-between gap-3 border-b py-3">
+        <span class="text-muted pt-0.5 font-mono text-xs tracking-[0.05em] uppercase">{{ row.layer }}</span>
         <span class="flex items-center gap-2 text-right">
           <Icon :name="row.icon" />
           {{ row.tech }}
@@ -43,7 +45,7 @@
       :href="SOURCE_REPO_URL"
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-center gap-2 self-start text-[15px] font-medium text-accent"
+      class="text-accent flex items-center gap-2 self-start text-[15px] font-medium"
       data-testid="case-study-source-link"
     >
       <Icon name="mdi:github" aria-hidden="true" />

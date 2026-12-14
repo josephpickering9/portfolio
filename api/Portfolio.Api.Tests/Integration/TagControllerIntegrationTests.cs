@@ -1,7 +1,7 @@
-using System.Net;
+﻿using System.Net;
 using System.Text;
-using Portfolio.Api.Requests;
 using Portfolio.Api.Models;
+using Portfolio.Api.Requests;
 using Portfolio.Api.Tests.Fixtures;
 using Portfolio.Api.Types;
 using Xunit;

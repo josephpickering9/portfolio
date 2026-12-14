@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using Portfolio.Api.Requests;
 using Portfolio.Api.Types;
 

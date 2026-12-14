@@ -2,10 +2,14 @@
   <div
     role="status"
     data-testid="toast"
-    class="flex items-center gap-2.5 rounded-full border bg-surface2 px-4.5 py-3 text-sm whitespace-nowrap text-text shadow-[0_20px_60px_-20px_oklch(0_0_0/0.7)]"
+    class="bg-surface2 text-text flex items-center gap-2.5 rounded-full border px-4.5 py-3 text-sm whitespace-nowrap shadow-[0_20px_60px_-20px_oklch(0_0_0/0.7)]"
     :class="isError ? 'border-danger' : 'border-ok'"
   >
-    <Icon :name="isError ? 'heroicons:exclamation-triangle' : 'heroicons:check-circle'" size="20" :class="isError ? 'text-danger' : 'text-ok'" />
+    <Icon
+      :name="isError ? 'heroicons:exclamation-triangle' : 'heroicons:check-circle'"
+      size="20"
+      :class="isError ? 'text-danger' : 'text-ok'"
+    />
     <span>{{ notification.message }}</span>
   </div>
 </template>

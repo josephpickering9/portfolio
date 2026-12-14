@@ -1,7 +1,9 @@
 <template>
-  <header class="sticky top-0 z-20 border-b border-line bg-[color-mix(in_oklch,var(--bg)_78%,transparent)] backdrop-blur-[14px]">
+  <header
+    class="border-line sticky top-0 z-20 border-b bg-[color-mix(in_oklch,var(--bg)_78%,transparent)] backdrop-blur-[14px]"
+  >
     <div class="mx-auto flex max-w-300 items-center gap-6 px-7 py-4">
-      <NuxtLink to="/" class="font-display text-[26px] tracking-[-0.01em] text-text">Joseph Pickering</NuxtLink>
+      <NuxtLink to="/" class="font-display text-text text-[26px] tracking-[-0.01em]">Joseph Pickering</NuxtLink>
 
       <nav class="hidden flex-1 flex-wrap gap-6 text-sm min-[860px]:flex" aria-label="Main">
         <NuxtLink
@@ -9,7 +11,7 @@
           :key="item.to"
           :to="item.to"
           class="border-b pb-0.5"
-          :class="isActive(item.to) ? 'border-accent text-text' : 'border-transparent text-muted'"
+          :class="isActive(item.to) ? 'border-accent text-text' : 'text-muted border-transparent'"
           :aria-current="isActive(item.to) ? 'page' : undefined"
         >
           {{ item.label }}
@@ -24,7 +26,7 @@
 
       <button
         type="button"
-        class="ml-auto flex size-11 items-center justify-center rounded-full border border-line text-[22px] text-text min-[860px]:hidden"
+        class="border-line text-text ml-auto flex size-11 items-center justify-center rounded-full border text-[22px] min-[860px]:hidden"
         :aria-label="menuOpen ? 'Close navigation menu' : 'Open navigation menu'"
         :aria-expanded="menuOpen"
         aria-controls="mobile-menu"

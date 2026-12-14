@@ -6,7 +6,7 @@
         :key="shot.src"
         type="button"
         class="block cursor-zoom-in text-left transition-transform duration-300 hover:-translate-y-1"
-        :class="{ 'overflow-hidden rounded-xl border border-line bg-surface': !framed }"
+        :class="{ 'border-line bg-surface overflow-hidden rounded-xl border': !framed }"
         :aria-label="`View ${shot.alt} full size`"
         data-testid="gallery-image"
         @click="openAt(index)"

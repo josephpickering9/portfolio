@@ -14,7 +14,10 @@ export const useAiDescriptionStore = defineStore('aiDescriptionStore', {
     suggestedDescription: (state) => state.suggestionForm.data?.suggestedDescription,
   },
   actions: {
-    async suggestDescription(projectId: string, request: SuggestProjectDescriptionRequest): Promise<string | undefined> {
+    async suggestDescription(
+      projectId: string,
+      request: SuggestProjectDescriptionRequest,
+    ): Promise<string | undefined> {
       if (this.suggestionForm.loading) return undefined
 
       const suggestion = await tryCatchFinally(ref(this.suggestionForm), async () =>

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { capitalise, formatCount, formatShortSha, getHost, includesSearch, padNumber, pluralise } from '~/utils/string-helper'
+import {
+  capitalise,
+  formatCount,
+  formatShortSha,
+  getHost,
+  includesSearch,
+  padNumber,
+  pluralise,
+} from '~/utils/string-helper'
 
 describe('capitalise', () => {
   it('upper-cases the first character only', () => {
