@@ -15,7 +15,9 @@
           loading="eager"
           class="size-13 rounded-full border border-line object-cover"
         />
-        <span class="font-mono text-[13px] tracking-[0.06em] text-muted uppercase">Full Stack Developer</span>
+        <span class="font-mono text-[13px] tracking-[0.06em] text-muted uppercase" data-testid="hero-role">
+          Senior Full-Stack Engineer · London · Open to work
+        </span>
       </div>
 
       <h1 class="m-0 font-display text-[clamp(56px,10vw,136px)] leading-[0.9] font-normal tracking-tight">

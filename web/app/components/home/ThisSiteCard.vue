@@ -5,7 +5,7 @@
       data-testid="this-site-card"
     >
       <div class="flex flex-col gap-3.5">
-        <span class="eyebrow text-accent">05 / You're looking at it</span>
+        <span class="eyebrow text-accent">This site</span>
         <h3 class="m-0 font-display text-[40px] leading-[1.05] font-normal">Portfolio</h3>
         <p class="m-0 leading-[1.6] text-muted">
           This portfolio is a project in its own right: Nuxt 4 on the front, a .NET 10 API behind it, AI search through Vertex AI

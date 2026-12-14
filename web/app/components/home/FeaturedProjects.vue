@@ -40,6 +40,9 @@
             <span class="pt-1.5 font-mono text-[13px] text-accent">{{ padNumber(index + 1) }}</span>
             <div class="flex flex-col gap-2">
               <h3 class="m-0 text-2xl font-semibold tracking-[-0.01em]">{{ project.title }}</h3>
+              <p v-if="FEATURED_ROLE_LINES[project.slug]" class="m-0 text-sm font-medium text-accent" data-testid="project-role-line">
+                {{ FEATURED_ROLE_LINES[project.slug] }}
+              </p>
               <p class="m-0 leading-[1.55] text-muted">{{ project.shortDescription }}</p>
               <span class="font-mono text-xs text-muted">{{ getTagSummary(project) }}</span>
             </div>
@@ -56,13 +59,14 @@ import type { ProjectSummary } from '@api'
 import { useProjectStore } from '~/store/ProjectStore'
 import { LoadingType } from '~/types/LoadingType'
 import { useImageUrl } from '~/composables/useImageUrl'
+import { FEATURED_ROLE_LINES } from '~/data/FeaturedWork'
 import { getTagSummary, pickBySlug } from '~/utils/project-helper'
 import { padNumber } from '~/utils/string-helper'
 import MockupBrowser from '~/components/mockup/MockupBrowser.vue'
 import Skeleton from '~/components/feedback/loading/Skeleton.vue'
 import LoadError from '~/components/feedback/LoadError.vue'
 
-const FEATURED_SLUGS = ['pulse', 'ai-chatbot', 'data-extractor', 'glasgow-retina']
+const FEATURED_SLUGS = ['pulse', 'ai-chatbot', 'data-extractor', 'document-creator']
 const LEFT_ALIGNED_SLUGS = ['pulse']
 
 const projectStore = useProjectStore()
