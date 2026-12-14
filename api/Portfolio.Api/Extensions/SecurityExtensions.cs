@@ -8,8 +8,6 @@ public static class SecurityExtensions
     private const string ApiContentSecurityPolicy = "default-src 'none'; frame-ancestors 'none'";
     private static readonly TimeSpan HstsMaxAge = TimeSpan.FromDays(365);
 
-    // nginx terminates TLS and proxies over loopback: without this every request looks like
-    // plain HTTP from 127.0.0.1, so HSTS is never sent and the rate limiter puts all clients in one partition.
     public static IServiceCollection AddReverseProxySupport(this IServiceCollection services) =>
         services
             .Configure<ForwardedHeadersOptions>(options =>
