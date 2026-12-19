@@ -15,6 +15,7 @@ public static class ServiceExtensions
         services.AddScoped<IProjectStatService, ProjectStatService>();
         services.AddScoped<ITagService, TagService>();
         services.AddScoped<ICompanyService, CompanyService>();
+        services.AddScoped<IReferenceService, ReferenceService>();
 
         return services;
     }

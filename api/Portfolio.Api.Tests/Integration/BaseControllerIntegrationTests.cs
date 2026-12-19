@@ -52,6 +52,7 @@ public abstract class BaseControllerIntegrationTests : IAsyncLifetime
         cacheInvalidator.InvalidateProjects();
         cacheInvalidator.InvalidateCompanies();
         cacheInvalidator.InvalidateTags();
+        cacheInvalidator.InvalidateReferences();
     }
 
     protected async Task<Project> CreateProjectAsync(
@@ -150,6 +151,33 @@ public abstract class BaseControllerIntegrationTests : IAsyncLifetime
         InvalidateCaches();
 
         return company;
+    }
+
+    protected async Task<Reference> CreateReferenceAsync(
+        string name = "Test Referee",
+        int displayOrder = 0,
+        bool isVisible = true)
+    {
+        var reference = new Reference
+        {
+            Name = name,
+            Role = "Tech Lead",
+            Organisation = "Test Organisation",
+            Relationship = "Worked together on a project",
+            Quote = "Great to work with.",
+            LinkedInUrl = "https://www.linkedin.com/in/test",
+            DisplayOrder = displayOrder,
+            IsVisible = isVisible
+        };
+
+        using var scope = Factory.Services.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<Database>();
+
+        context.Reference.Add(reference);
+        await context.SaveChangesAsync();
+        InvalidateCaches();
+
+        return reference;
     }
 
     protected static StringContent CreateJsonContent<T>(T data) where T : class

@@ -14,6 +14,7 @@ public partial class ErrorContractTests
     [InlineData(ErrorCodes.ProjectNotFound, StatusCodes.Status404NotFound)]
     [InlineData(ErrorCodes.CompanyNotFound, StatusCodes.Status404NotFound)]
     [InlineData(ErrorCodes.TagNotFound, StatusCodes.Status404NotFound)]
+    [InlineData(ErrorCodes.ReferenceNotFound, StatusCodes.Status404NotFound)]
     [InlineData(ErrorCodes.FileNotFound, StatusCodes.Status404NotFound)]
     [InlineData(ErrorCodes.Conflict, StatusCodes.Status409Conflict)]
     [InlineData(ErrorCodes.ProjectAlreadyExists, StatusCodes.Status409Conflict)]
@@ -31,6 +32,7 @@ public partial class ErrorContractTests
     [InlineData(ErrorCodes.FileRequired, StatusCodes.Status400BadRequest)]
     [InlineData(ErrorCodes.TitleRequired, StatusCodes.Status400BadRequest)]
     [InlineData(ErrorCodes.QueryTooLong, StatusCodes.Status400BadRequest)]
+    [InlineData(ErrorCodes.QuoteRequired, StatusCodes.Status400BadRequest)]
     public void ErrorStatusCodes_MapsCodeToStatus(string errorCode, int expectedStatus)
     {
         Assert.Equal(expectedStatus, ErrorStatusCodes.For(errorCode));

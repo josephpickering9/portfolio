@@ -38,3 +38,8 @@ INSERT INTO "ProjectImage" ("Id", "ProjectId", "Image", "Type", "Order", "IsOpti
   ('50000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 'e2e-card.png', 'Card', NULL, true),
   ('50000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000001', 'e2e-desktop-1.png', 'Desktop', 1, true),
   ('50000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000001', 'e2e-desktop-2.png', 'Desktop', 2, true);
+
+INSERT INTO "Reference" ("Id", "Name", "Role", "Organisation", "Relationship", "Quote", "LinkedInUrl", "DisplayOrder", "IsVisible") VALUES
+  ('60000000-0000-0000-0000-000000000001', 'Alex Example', 'Engineering Manager', 'Acme Studio', 'Line manager', 'Delivered the booking engine ahead of schedule and made the whole team faster.', 'https://www.linkedin.com/in/alex-example', 0, true),
+  ('60000000-0000-0000-0000-000000000002', 'Sam Sample', 'Product Director', 'Acme Studio', NULL, 'Clear communicator who turns vague problems into shipped software.', NULL, 1, true),
+  ('60000000-0000-0000-0000-000000000003', 'Hidden Person', 'Founder', 'Nowhere Ltd', NULL, 'This reference is hidden and must never appear on the site.', NULL, 2, false);

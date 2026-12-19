@@ -9,6 +9,7 @@ public static class RepositoryExtensions
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<ICompanyRepository, CompanyRepository>();
         services.AddScoped<ITagRepository, TagRepository>();
+        services.AddScoped<IReferenceRepository, ReferenceRepository>();
         services.AddScoped<IProjectCodeRepository, ProjectCodeRepository>();
         services.AddScoped<IProjectImageRepository, ProjectImageRepository>();
         services.AddScoped<IProjectStatRepository, ProjectStatRepository>();

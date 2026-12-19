@@ -19,6 +19,10 @@
         <Icon name="heroicons:plus" />
         New project
       </NuxtLink>
+      <NuxtLink to="/references" role="menuitem" class="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-surface2" @click="open = false">
+        <Icon name="mdi:format-quote-close" />
+        Manage references
+      </NuxtLink>
       <button
         type="button"
         role="menuitem"

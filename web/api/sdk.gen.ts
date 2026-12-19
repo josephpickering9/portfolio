@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteCompanyByIdData, DeleteCompanyByIdResponses, DeleteProjectByIdData, DeleteProjectByIdResponses, DeleteTagByIdData, DeleteTagByIdResponses, GetCompanyByIdData, GetCompanyByIdResponses, GetCompanyBySlugData, GetCompanyBySlugResponses, GetCompanyData, GetCompanyResponses, GetMediaUploadsByFileNameData, GetMediaUploadsByFileNameResponses, GetProjectByIdData, GetProjectByIdRelatedData, GetProjectByIdRelatedResponses, GetProjectByIdResponses, GetProjectBySlugData, GetProjectBySlugResponses, GetProjectData, GetProjectResponses, GetTagByIdData, GetTagByIdResponses, GetTagBySlugData, GetTagBySlugResponses, GetTagData, GetTagResponses, PostCompanyData, PostCompanyResponses, PostProjectData, PostProjectResponses, PostTagData, PostTagResponses, PostVertexIngestData, PostVertexIngestResponses, PostVertexProjectsByIdDescriptionSuggestData, PostVertexProjectsByIdDescriptionSuggestResponses, PostVertexQueryData, PostVertexQueryResponses, PutCompanyByIdData, PutCompanyByIdResponses, PutProjectByIdData, PutProjectByIdResponses, PutProjectimageOptimiseData, PutProjectimageOptimiseResponses, PutTagByIdData, PutTagByIdResponses } from './types.gen';
+import type { DeleteCompanyByIdData, DeleteCompanyByIdResponses, DeleteProjectByIdData, DeleteProjectByIdResponses, DeleteReferenceByIdData, DeleteReferenceByIdResponses, DeleteTagByIdData, DeleteTagByIdResponses, GetCompanyByIdData, GetCompanyByIdResponses, GetCompanyBySlugData, GetCompanyBySlugResponses, GetCompanyData, GetCompanyResponses, GetMediaUploadsByFileNameData, GetMediaUploadsByFileNameResponses, GetProjectByIdData, GetProjectByIdRelatedData, GetProjectByIdRelatedResponses, GetProjectByIdResponses, GetProjectBySlugData, GetProjectBySlugResponses, GetProjectData, GetProjectResponses, GetReferenceAllData, GetReferenceAllResponses, GetReferenceByIdData, GetReferenceByIdResponses, GetReferenceData, GetReferenceResponses, GetTagByIdData, GetTagByIdResponses, GetTagBySlugData, GetTagBySlugResponses, GetTagData, GetTagResponses, PostCompanyData, PostCompanyResponses, PostProjectData, PostProjectResponses, PostReferenceData, PostReferenceResponses, PostTagData, PostTagResponses, PostVertexIngestData, PostVertexIngestResponses, PostVertexProjectsByIdDescriptionSuggestData, PostVertexProjectsByIdDescriptionSuggestResponses, PostVertexQueryData, PostVertexQueryResponses, PutCompanyByIdData, PutCompanyByIdResponses, PutProjectByIdData, PutProjectByIdResponses, PutProjectimageOptimiseData, PutProjectimageOptimiseResponses, PutReferenceByIdData, PutReferenceByIdResponses, PutTagByIdData, PutTagByIdResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -111,6 +111,46 @@ export const getProjectByIdRelated = <ThrowOnError extends boolean = false>(opti
 });
 
 export const putProjectimageOptimise = <ThrowOnError extends boolean = false>(options?: Options<PutProjectimageOptimiseData, ThrowOnError>): RequestResult<PutProjectimageOptimiseResponses, unknown, ThrowOnError> => (options?.client ?? client).put<PutProjectimageOptimiseResponses, unknown, ThrowOnError>({ url: '/projectimage/optimise', ...options });
+
+export const getReference = <ThrowOnError extends boolean = false>(options?: Options<GetReferenceData, ThrowOnError>): RequestResult<GetReferenceResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetReferenceResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/reference',
+    ...options
+});
+
+export const postReference = <ThrowOnError extends boolean = false>(options?: Options<PostReferenceData, ThrowOnError>): RequestResult<PostReferenceResponses, unknown, ThrowOnError> => (options?.client ?? client).post<PostReferenceResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/reference',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+export const getReferenceAll = <ThrowOnError extends boolean = false>(options?: Options<GetReferenceAllData, ThrowOnError>): RequestResult<GetReferenceAllResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetReferenceAllResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/reference/all',
+    ...options
+});
+
+export const deleteReferenceById = <ThrowOnError extends boolean = false>(options: Options<DeleteReferenceByIdData, ThrowOnError>): RequestResult<DeleteReferenceByIdResponses, unknown, ThrowOnError> => (options.client ?? client).delete<DeleteReferenceByIdResponses, unknown, ThrowOnError>({ url: '/reference/{id}', ...options });
+
+export const getReferenceById = <ThrowOnError extends boolean = false>(options: Options<GetReferenceByIdData, ThrowOnError>): RequestResult<GetReferenceByIdResponses, unknown, ThrowOnError> => (options.client ?? client).get<GetReferenceByIdResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/reference/{id}',
+    ...options
+});
+
+export const putReferenceById = <ThrowOnError extends boolean = false>(options: Options<PutReferenceByIdData, ThrowOnError>): RequestResult<PutReferenceByIdResponses, unknown, ThrowOnError> => (options.client ?? client).put<PutReferenceByIdResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/reference/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 export const getTag = <ThrowOnError extends boolean = false>(options?: Options<GetTagData, ThrowOnError>): RequestResult<GetTagResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetTagResponses, unknown, ThrowOnError>({
     responseType: 'json',

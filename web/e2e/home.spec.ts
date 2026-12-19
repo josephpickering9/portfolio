@@ -50,4 +50,24 @@ test.describe('Home page', () => {
     await expect(page.getByTestId('this-site-source-link')).toHaveAttribute('href', 'https://github.com/josephpickering9/portfolio')
     await expect(page.getByTestId('footer-source-link')).toHaveAttribute('href', 'https://github.com/josephpickering9/portfolio')
   })
+
+  test('shows visible references in order and hides hidden ones', async ({ page }) => {
+    await gotoHydrated(page, '/')
+
+    const cards = page.getByTestId('references-section').getByTestId('reference-card')
+    await expect(cards).toHaveCount(2)
+    await expect(cards.first()).toContainText('Alex Example')
+    await expect(cards.first()).toContainText('Engineering Manager, Acme Studio')
+    await expect(cards.nth(1)).toContainText('Sam Sample')
+    await expect(page.getByText('Hidden Person')).toHaveCount(0)
+  })
+
+  test('links a referee to their LinkedIn profile safely', async ({ page }) => {
+    await gotoHydrated(page, '/')
+
+    const link = page.getByTestId('references-section').getByRole('link', { name: 'Alex Example' })
+    await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/alex-example')
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    await expect(page.getByTestId('references-section').getByRole('link', { name: 'Sam Sample' })).toHaveCount(0)
+  })
 })
