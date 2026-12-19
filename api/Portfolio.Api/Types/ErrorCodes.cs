@@ -8,6 +8,7 @@ public static class ErrorCodes
     public const string ProjectNotFound = "project_not_found";
     public const string CompanyNotFound = "company_not_found";
     public const string TagNotFound = "tag_not_found";
+    public const string ReferenceNotFound = "reference_not_found";
     public const string FileNotFound = "file_not_found";
 
     public const string Conflict = "conflict";
@@ -54,6 +55,16 @@ public static class ErrorCodes
     public const string QueryRequired = "query_required";
     public const string QueryTooLong = "query_too_long";
     public const string SearchTooLong = "search_too_long";
+    public const string RoleRequired = "role_required";
+    public const string RoleTooLong = "role_too_long";
+    public const string OrganisationRequired = "organisation_required";
+    public const string OrganisationTooLong = "organisation_too_long";
+    public const string RelationshipTooLong = "relationship_too_long";
+    public const string QuoteRequired = "quote_required";
+    public const string QuoteTooLong = "quote_too_long";
+    public const string LinkedInUrlInvalid = "linked_in_url_invalid";
+    public const string LinkedInUrlTooLong = "linked_in_url_too_long";
+    public const string DisplayOrderInvalid = "display_order_invalid";
 
     public static readonly IReadOnlySet<string> All = typeof(ErrorCodes)
         .GetFields(BindingFlags.Public | BindingFlags.Static)

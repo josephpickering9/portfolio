@@ -10,6 +10,7 @@ public static class ErrorStatusCodes
             or ErrorCodes.ProjectNotFound
             or ErrorCodes.CompanyNotFound
             or ErrorCodes.TagNotFound
+            or ErrorCodes.ReferenceNotFound
             or ErrorCodes.FileNotFound => StatusCodes.Status404NotFound,
 
         ErrorCodes.Conflict

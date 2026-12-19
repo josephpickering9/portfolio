@@ -22,6 +22,14 @@ test.describe('Server rendering', () => {
     })
   }
 
+  test('renders the references on the home page on the server', async ({ request }) => {
+    const html = await (await request.get('/')).text()
+
+    expect(html).toContain('data-testid="reference-card"')
+    expect(html).toContain('Alex Example')
+    expect(html).not.toContain('Hidden Person')
+  })
+
   test('renders a project page with its own title and social meta', async ({ request }) => {
     const slug = await firstProjectSlug(request)
     test.skip(!slug, 'No projects seeded in this environment')

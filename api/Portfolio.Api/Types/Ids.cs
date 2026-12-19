@@ -27,6 +27,13 @@ public readonly record struct CompanyId(Guid Value) : IId
     public static CompanyId New() => new(Guid.NewGuid());
 }
 
+[TypeConverter(typeof(GuidIdTypeConverter<ReferenceId>))]
+public readonly record struct ReferenceId(Guid Value) : IId
+{
+    public override string ToString() => Value.ToString();
+    public static ReferenceId New() => new(Guid.NewGuid());
+}
+
 [TypeConverter(typeof(GuidIdTypeConverter<TagId>))]
 public readonly record struct TagId(Guid Value) : IId
 {

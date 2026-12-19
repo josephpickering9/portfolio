@@ -3,6 +3,7 @@ export const ErrorCodes = {
   ProjectNotFound: 'project_not_found',
   CompanyNotFound: 'company_not_found',
   TagNotFound: 'tag_not_found',
+  ReferenceNotFound: 'reference_not_found',
   FileNotFound: 'file_not_found',
   Conflict: 'conflict',
   ProjectAlreadyExists: 'project_already_exists',
@@ -44,6 +45,16 @@ export const ErrorCodes = {
   QueryRequired: 'query_required',
   QueryTooLong: 'query_too_long',
   SearchTooLong: 'search_too_long',
+  RoleRequired: 'role_required',
+  RoleTooLong: 'role_too_long',
+  OrganisationRequired: 'organisation_required',
+  OrganisationTooLong: 'organisation_too_long',
+  RelationshipTooLong: 'relationship_too_long',
+  QuoteRequired: 'quote_required',
+  QuoteTooLong: 'quote_too_long',
+  LinkedInUrlInvalid: 'linked_in_url_invalid',
+  LinkedInUrlTooLong: 'linked_in_url_too_long',
+  DisplayOrderInvalid: 'display_order_invalid',
 } as const
 
 export type ErrorCode = (typeof ErrorCodes)[keyof typeof ErrorCodes]
@@ -53,6 +64,7 @@ export const ERROR_MESSAGES: Record<ErrorCode, string> = {
   [ErrorCodes.ProjectNotFound]: "That project couldn't be found. It may have been moved or deleted.",
   [ErrorCodes.CompanyNotFound]: "That company couldn't be found. It may have been moved or deleted.",
   [ErrorCodes.TagNotFound]: "That technology couldn't be found. It may have been moved or deleted.",
+  [ErrorCodes.ReferenceNotFound]: "That reference couldn't be found. It may have been moved or deleted.",
   [ErrorCodes.FileNotFound]: "That file couldn't be found.",
   [ErrorCodes.Conflict]: 'That clashes with something that already exists. Change it and try again.',
   [ErrorCodes.ProjectAlreadyExists]: 'A project with that title already exists.',
@@ -94,6 +106,16 @@ export const ERROR_MESSAGES: Record<ErrorCode, string> = {
   [ErrorCodes.QueryRequired]: 'Type a question first.',
   [ErrorCodes.QueryTooLong]: 'That question is too long. Shorten it and try again.',
   [ErrorCodes.SearchTooLong]: 'That search is too long. Shorten it and try again.',
+  [ErrorCodes.RoleRequired]: 'Add a role.',
+  [ErrorCodes.RoleTooLong]: 'The role is too long. Shorten it and try again.',
+  [ErrorCodes.OrganisationRequired]: 'Add an organisation.',
+  [ErrorCodes.OrganisationTooLong]: 'The organisation is too long. Shorten it and try again.',
+  [ErrorCodes.RelationshipTooLong]: 'The relationship is too long. Shorten it and try again.',
+  [ErrorCodes.QuoteRequired]: 'Add a quote.',
+  [ErrorCodes.QuoteTooLong]: 'The quote is too long. Shorten it and try again.',
+  [ErrorCodes.LinkedInUrlInvalid]: 'The LinkedIn link must be a full https:// address.',
+  [ErrorCodes.LinkedInUrlTooLong]: 'The LinkedIn link is too long.',
+  [ErrorCodes.DisplayOrderInvalid]: 'The display order must be zero or more.',
 }
 
 export const NOT_FOUND_ERROR_CODES: readonly ErrorCode[] = [
@@ -101,6 +123,7 @@ export const NOT_FOUND_ERROR_CODES: readonly ErrorCode[] = [
   ErrorCodes.ProjectNotFound,
   ErrorCodes.CompanyNotFound,
   ErrorCodes.TagNotFound,
+  ErrorCodes.ReferenceNotFound,
 ]
 
 export const GENERIC_ERROR_MESSAGE = 'Something went wrong. Try again in a moment.'

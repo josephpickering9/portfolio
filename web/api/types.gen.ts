@@ -64,6 +64,17 @@ export type CreateProjectStat = {
     order?: number | null;
 };
 
+export type CreateReference = {
+    name: string;
+    role: string;
+    organisation: string;
+    relationship?: string | null;
+    quote: string;
+    linkedInUrl?: string | null;
+    displayOrder?: number;
+    isVisible?: boolean;
+};
+
 export type CreateTag = {
     title: string;
     type: TagType;
@@ -151,6 +162,18 @@ export type ProjectSummary = {
     endDate?: string | null;
     tags: Array<Tag>;
     cardImageUrl?: string | null;
+};
+
+export type Reference = {
+    id: string;
+    name: string;
+    role: string;
+    organisation: string;
+    relationship?: string | null;
+    quote: string;
+    linkedInUrl?: string | null;
+    displayOrder: number;
+    isVisible: boolean;
 };
 
 export type SuggestProjectDescriptionRequest = {
@@ -520,6 +543,108 @@ export type PutProjectimageOptimiseResponses = {
 };
 
 export type PutProjectimageOptimiseResponse = PutProjectimageOptimiseResponses[keyof PutProjectimageOptimiseResponses];
+
+export type GetReferenceData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/reference';
+};
+
+export type GetReferenceResponses = {
+    /**
+     * OK
+     */
+    200: Array<Reference>;
+};
+
+export type GetReferenceResponse = GetReferenceResponses[keyof GetReferenceResponses];
+
+export type PostReferenceData = {
+    body?: CreateReference;
+    path?: never;
+    query?: never;
+    url: '/reference';
+};
+
+export type PostReferenceResponses = {
+    /**
+     * Created
+     */
+    201: Reference;
+};
+
+export type PostReferenceResponse = PostReferenceResponses[keyof PostReferenceResponses];
+
+export type GetReferenceAllData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/reference/all';
+};
+
+export type GetReferenceAllResponses = {
+    /**
+     * OK
+     */
+    200: Array<Reference>;
+};
+
+export type GetReferenceAllResponse = GetReferenceAllResponses[keyof GetReferenceAllResponses];
+
+export type DeleteReferenceByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/reference/{id}';
+};
+
+export type DeleteReferenceByIdResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type DeleteReferenceByIdResponse = DeleteReferenceByIdResponses[keyof DeleteReferenceByIdResponses];
+
+export type GetReferenceByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/reference/{id}';
+};
+
+export type GetReferenceByIdResponses = {
+    /**
+     * OK
+     */
+    200: Reference;
+};
+
+export type GetReferenceByIdResponse = GetReferenceByIdResponses[keyof GetReferenceByIdResponses];
+
+export type PutReferenceByIdData = {
+    body?: CreateReference;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/reference/{id}';
+};
+
+export type PutReferenceByIdResponses = {
+    /**
+     * OK
+     */
+    200: Reference;
+};
+
+export type PutReferenceByIdResponse = PutReferenceByIdResponses[keyof PutReferenceByIdResponses];
 
 export type GetTagData = {
     body?: never;

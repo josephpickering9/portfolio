@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isHttpUrl, URL_MESSAGE, validateRepositories, validateStats } from '~/utils/validation-helper'
+import { isHttpsUrl, isHttpUrl, URL_MESSAGE, validateRepositories, validateStats } from '~/utils/validation-helper'
 
 describe('isHttpUrl', () => {
   it('accepts empty values and full http(s) URLs', () => {
@@ -11,6 +11,20 @@ describe('isHttpUrl', () => {
   it('rejects partial or non-http URLs', () => {
     expect(isHttpUrl('example.com')).toBe(false)
     expect(isHttpUrl('ftp://example.com')).toBe(false)
+  })
+})
+
+describe('isHttpsUrl', () => {
+  it('accepts empty values and https URLs', () => {
+    expect(isHttpsUrl('')).toBe(true)
+    expect(isHttpsUrl(null)).toBe(true)
+    expect(isHttpsUrl('https://www.linkedin.com/in/someone')).toBe(true)
+  })
+
+  it('rejects http, other schemes and partial URLs', () => {
+    expect(isHttpsUrl('http://example.com')).toBe(false)
+    expect(isHttpsUrl('javascript:alert(1)')).toBe(false)
+    expect(isHttpsUrl('linkedin.com/in/someone')).toBe(false)
   })
 })
 

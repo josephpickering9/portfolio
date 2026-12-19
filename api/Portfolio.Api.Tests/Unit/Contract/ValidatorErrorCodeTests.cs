@@ -27,6 +27,12 @@ public class ValidatorErrorCodeTests
             StartDate = new DateOnly(2022, 1, 1), EndDate = new DateOnly(2021, 1, 1)
         }],
         [new CreateCompanyValidator(), new CreateCompany { Name = "", Description = "" }],
+        [new CreateReferenceValidator(), new CreateReference
+        {
+            Name = TooLong, Role = TooLong, Organisation = TooLong, Relationship = TooLong,
+            Quote = TooLong, LinkedInUrl = TooLong, DisplayOrder = -1
+        }],
+        [new CreateReferenceValidator(), new CreateReference { Name = "", Role = "", Organisation = "", Quote = "", LinkedInUrl = "http://not-https" }],
         [new CreateTagValidator(), new CreateTag { Title = TooLong, Type = default, Icon = TooLong, CustomColour = "red" }],
         [new CreateTagValidator(), new CreateTag { Title = "", Type = default }],
         [new VertexQueryRequestValidator(), new VertexQueryRequest(TooLong)],

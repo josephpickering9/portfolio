@@ -1,6 +1,7 @@
 import type { CreateProjectRepository, CreateProjectStat } from '@api'
 
 export const URL_MESSAGE = 'Enter a full URL, e.g. https://example.com'
+export const HTTPS_URL_MESSAGE = 'Enter a full https:// address'
 export const CASE_STUDY_MAX_LENGTH = 2000
 
 export function isHttpUrl(value?: string | null): boolean {
@@ -8,6 +9,15 @@ export function isHttpUrl(value?: string | null): boolean {
   try {
     const parsed = new URL(value)
     return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+export function isHttpsUrl(value?: string | null): boolean {
+  if (!value) return true
+  try {
+    return new URL(value).protocol === 'https:'
   } catch {
     return false
   }

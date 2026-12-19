@@ -1,5 +1,5 @@
 import { TagType } from '@api'
-import type { CreateCompany, CreateProject, CreateTag } from '@api'
+import type { CreateCompany, CreateProject, CreateReference, CreateTag } from '@api'
 import type { ProjectImageSlots } from '~/utils/upload-helper'
 
 export const defaultProjectForm: CreateProject = {
@@ -18,6 +18,17 @@ export const defaultCompanyForm: CreateCompany = {
   website: '',
   startDate: undefined,
   endDate: undefined,
+}
+
+export const defaultReferenceForm: CreateReference = {
+  name: '',
+  role: '',
+  organisation: '',
+  relationship: '',
+  quote: '',
+  linkedInUrl: '',
+  displayOrder: 0,
+  isVisible: true,
 }
 
 export const defaultTagForm: CreateTag = {

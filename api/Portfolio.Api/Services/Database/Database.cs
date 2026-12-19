@@ -13,6 +13,7 @@ public sealed class Database(DbContextOptions<Database> options) : DbContext(opt
     public DbSet<ProjectStat> ProjectStat { get; set; }
     public DbSet<Tag> Tag { get; set; }
     public DbSet<Company> Company { get; set; }
+    public DbSet<Reference> Reference { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -65,6 +66,11 @@ public sealed class Database(DbContextOptions<Database> options) : DbContext(opt
             .ValueGeneratedOnAdd();
 
         modelBuilder.Entity<Company>()
+            .Property(e => e.Id)
+            .HasGuidIdConversion()
+            .ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<Reference>()
             .Property(e => e.Id)
             .HasGuidIdConversion()
             .ValueGeneratedOnAdd();
